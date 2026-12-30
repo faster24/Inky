@@ -326,7 +326,8 @@ export default function ChatAgent() {
     // Keep the newest message (or the thinking bubble) in view
     useEffect(() => {
         const scrollArea = scrollAreaRef.current
-        if (scrollArea) {
+        // An empty chat starts at the top, with Inky
+        if (scrollArea && (messages.length || isSending)) {
             scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: "smooth" })
         }
     }, [messages, isSending])
@@ -489,8 +490,8 @@ export default function ChatAgent() {
                     ) : null}
 
                     {!isBootstrapping && showEmptyState ? (
-                        <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center gap-5 text-center">
-                            <Inky pose="hello" className="size-36 shrink-0" />
+                        <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center gap-5 text-center">
+                            <Inky pose="hello" className="size-24 shrink-0 sm:size-36" />
                             <div className="space-y-1">
                                 <p className="text-2xl font-bold">What would you like to study?</p>
                                 <p className="text-sm text-muted-foreground">

@@ -72,12 +72,12 @@ export function AppSidebar() {
 
     return (
         <Sidebar collapsible="icon">
-            <SidebarHeader className="p-3">
+            <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
                 <Link
                     to="/dashboard"
-                    className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                    className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors group-data-[collapsible=icon]:px-0 hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                 >
-                    <InkyFace className="size-9 shrink-0" />
+                    <InkyFace className="size-9 shrink-0 group-data-[collapsible=icon]:size-8" />
                     <div className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
                         <span className="text-base font-bold tracking-tight">Inky</span>
                         <span className="text-xs text-sidebar-foreground/70">AI study companion</span>
