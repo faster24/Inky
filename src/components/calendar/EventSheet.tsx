@@ -241,7 +241,7 @@ export default function EventSheet({ event, calendars, ask, onClose, onSaved }: 
                     <RepeatFields start={form.start || form.end || "2026-01-01"} repeat={form.repeat} onChange={(repeat) => set({ repeat })} />
                     <fieldset className="space-y-2">
                         <legend className="text-sm font-medium">Reminders</legend>
-                        <p className="text-sm text-muted-foreground">Reminders only appear while StudyBuddy is open. Choose up to {MAX_REMINDERS}.</p>
+                        <p className="text-sm text-muted-foreground">Reminders only appear while Inky is open. Choose up to {MAX_REMINDERS}.</p>
                         {(form.all_day ? DAY_REMINDERS : REMINDERS).map(([minutes, label]) => (
                             <label key={minutes} htmlFor={`event-reminder-${minutes}`} className="flex cursor-pointer items-center gap-2 text-sm">
                                 <Checkbox id={`event-reminder-${minutes}`} checked={form.reminders.includes(minutes)}

@@ -61,7 +61,7 @@ export default function ClassroomIntegration({ classroom, onChange }: { classroo
 
     return (
         <IntegrationCard logo={logo} name="Google Classroom" summary={summary}
-                        description="See your homework, due dates and teachers' announcements in StudyBuddy."
+                        description="See your homework, due dates and teachers' announcements in Inky."
                         status={status === "disconnected" ? undefined : status}
                         action={!available && status === "disconnected" ? undefined : ACTIONS[status]}>
             {!available ? <p className="text-sm">Google Classroom isn't set up on this server any more, so homework isn't being updated.</p> : null}
@@ -78,7 +78,7 @@ export default function ClassroomIntegration({ classroom, onChange }: { classroo
                                 onChange={(e) => void change({ remind_minutes: Number(e.target.value) as ClassroomSettings["remind_minutes"] })}>
                             {REMIND.map(([minutes, label]) => <option key={minutes} value={minutes}>{label}</option>)}
                         </Select>
-                        <p id="classroom-remind-help" className="text-sm text-muted-foreground">Only while StudyBuddy is open, and not for work you've handed in.</p>
+                        <p id="classroom-remind-help" className="text-sm text-muted-foreground">Only while Inky is open, and not for work you've handed in.</p>
                     </div>
                     <div className="flex items-start gap-3">
                         <Checkbox id="classroom-announcements" className="mt-0.5" checked={settings.announcements} disabled={busy}
@@ -92,9 +92,9 @@ export default function ClassroomIntegration({ classroom, onChange }: { classroo
             ) : null}
 
             <p className="text-sm text-muted-foreground">
-                StudyBuddy only reads. It can't hand in or change anything, doesn't ask Google for your marks, and doesn't send your classes to the AI service.
+                Inky only reads. It can't hand in or change anything, doesn't ask Google for your marks, and doesn't send your classes to the AI service.
             </p>
-            {status === "disconnected" ? <p className="text-sm text-muted-foreground">With a school account, your school may have to allow StudyBuddy first.</p> : null}
+            {status === "disconnected" ? <p className="text-sm text-muted-foreground">With a school account, your school may have to allow Inky first.</p> : null}
 
             <div className="flex flex-wrap gap-2">
                 {available && status !== "connected" ? (

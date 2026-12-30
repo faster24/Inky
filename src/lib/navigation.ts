@@ -49,7 +49,7 @@ export const navGroups: NavGroup[] = [
         items: [
             { title: "Integrations", href: "/integrations", icon: Plug, description: "Connect your mail and other services" },
             { title: "Settings", href: "/settings", icon: Settings, description: "Profile and preferences" },
-            { title: "Admin", href: "/admin", icon: ShieldCheck, description: "Beta spend, invites and users", adminOnly: true },
+            { title: "Admin", href: "/admin", icon: ShieldCheck, description: "AI spend and users", adminOnly: true },
         ],
     },
 ]

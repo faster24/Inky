@@ -1,8 +1,12 @@
-# StudyBuddy RAG
+<img src="public/Logo.svg" alt="Inky, an ink drop with a friendly face" width="96" />
+
+# Inky
 
 An AI study assistant. Upload your course documents, then chat with an AI tutor that answers from them, and generate flashcards and quizzes from the same material.
 
 It uses **RAG (Retrieval-Augmented Generation)**: documents are split into chunks, embedded with a local HuggingFace model, and stored in MongoDB Atlas Vector Search. When you ask a question, the most relevant chunks are retrieved and sent to an LLM together with your question: Claude Code logged in on your machine for local development (`LLM_MODE=cli`), or provider APIs through LiteLLM with a model per task (`LLM_MODE=api`).
+
+Inky is free and open source ([MIT](LICENSE)). You run it yourself, with your own Claude login or AI provider key, and there are no daily limits.
 
 An interactive diagram of the pipeline is in [`docs/rag-flow.html`](docs/rag-flow.html). Open it in a browser.
 
@@ -13,6 +17,7 @@ An interactive diagram of the pipeline is in [`docs/rag-flow.html`](docs/rag-flo
 - An AI tutor chat that answers from your documents, with Markdown and LaTeX math rendering
 - Flashcards generated from documents
 - Quizzes: generate, take, and review them
+- Your own AI key (OpenAI, Anthropic, Google Gemini or OpenRouter), added per account in Settings
 - Light and dark themes
 
 ## Tech stack
@@ -27,7 +32,7 @@ An interactive diagram of the pipeline is in [`docs/rag-flow.html`](docs/rag-flo
 ## Repository layout
 
 ```
-StuddyBuddyRAG/
+inky/
 ├── src/                  # React frontend
 │   ├── pages/            # Dashboard, Documents, ChatAgent, Flashcard, MyQuizzes, QuizTake, ...
 │   ├── components/       # Layouts, sidebar, theme, shadcn/ui components
@@ -38,7 +43,7 @@ StuddyBuddyRAG/
 └── nerd-RAG-backend/     # FastAPI backend (separate git repo, cloned into this folder)
 ```
 
-> The backend has its own repository: <https://github.com/faster24/nerd-RAG-backend>. This repo's `.gitignore` excludes it, so you clone it into this folder yourself (step 1).
+> The backend has its own repository: <https://github.com/faster24/inky-backend>. This repo's `.gitignore` excludes it, so you clone it into this folder yourself (step 1).
 
 ---
 
@@ -59,9 +64,9 @@ The first backend start downloads the embedding model (about 90 MB), so you need
 ### 1. Clone both repositories
 
 ```bash
-git clone https://github.com/faster24/StudyBuddyRAG.git StuddyBuddyRAG
-cd StuddyBuddyRAG
-git clone https://github.com/faster24/nerd-RAG-backend.git nerd-RAG-backend
+git clone https://github.com/faster24/inky.git inky
+cd inky
+git clone https://github.com/faster24/inky-backend.git nerd-RAG-backend
 ```
 
 The folder name must be exactly `nerd-RAG-backend`, because `start.sh` looks for it.
@@ -105,12 +110,13 @@ cd nerd-RAG-backend
 cp .env.example .env
 ```
 
-Edit `nerd-RAG-backend/.env`. These are the values you must set:
+Edit `nerd-RAG-backend/.env`. These are the values to set:
 
 | Variable | Value |
 |----------|-------|
 | `JWT_SECRET_KEY` | Output of `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`. The backend won't start without it. |
 | `MONGODB_URI` | The connection string from step 2 |
+| `INTEGRATIONS_KEY` | Output of `venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`, once the dependencies below are installed. It encrypts AI keys added in Settings and Google logins. Everything else works without it. |
 | `ALLOWED_ORIGINS_STR` | Must include `http://localhost:5173` (the default already does) |
 
 Install the dependencies:
@@ -179,7 +185,22 @@ The API docs (Swagger) are at <http://localhost:8000/docs>.
 
 ---
 
-### 8. Connect Gmail and Google Classroom (optional)
+### 8. Choose what pays for the AI
+
+| Option | How | Who it covers |
+|---|---|---|
+| Claude login | `LLM_MODE=cli` (the default), then `claude auth login` on the server | Everyone on this server without their own key |
+| Server key | `LLM_MODE=api`, with the `LLM_MODEL_*` names and the provider's key variable in the backend's `.env` | Everyone on this server without their own key |
+| Own key | **Settings → Your AI key**: provider, model and key | Only the account that added it |
+
+- `AI_DAILY_SPEND_CAP_USD` (default 5) stops AI for the day once the server key has cost that much. It can't measure a Claude login, and it doesn't limit people's own keys.
+- An admin can pause AI for everyone, and block accounts, on the **Admin** page.
+
+### 9. Before you put it online
+
+Anyone who can reach your server can register, and then uses the AI you pay for. Once everyone who should have an account has one, set `ALLOW_SIGNUPS=False` in the backend's `.env` and restart it. `scripts/create_admin.py` still makes admin accounts.
+
+### 10. Connect Gmail and Google Classroom (optional)
 
 Without these steps, both cards on the Integrations page say they aren't set up.
 
@@ -193,13 +214,13 @@ Without these steps, both cards on the Integrations page say they aren't set up.
 
 3. In **Audience**, add the Google address of everyone who will connect as a test user.
 4. In **Clients**, create a **Web application** client with the return address `http://localhost:5173/integrations/callback`.
-5. Put the client ID and secret in the backend's `.env`, and make an `INTEGRATIONS_KEY` with the command shown in `.env.example`. Restart the backend.
+5. Put the client ID and secret in the backend's `.env`, and set `INTEGRATIONS_KEY` if you haven't yet (step 4). Restart the backend.
 
 Good to know:
 
 - While the Google project is in testing, everyone has to reconnect every 7 days, and there can be at most 100 test users. Opening it to everyone needs Google's review.
-- A school can block StudyBuddy for its accounts. Then its administrator has to allow the app first.
-- StudyBuddy only reads Classroom. New homework is copied every 30 minutes while StudyBuddy is open, or when you press the refresh button.
+- A school can block Inky for its accounts. Then its administrator has to allow the app first.
+- Inky only reads Classroom. New homework is copied every 30 minutes while Inky is open, or when you press the refresh button.
 
 ## Scripts
 
@@ -235,3 +256,7 @@ Backend (`nerd-RAG-backend/`, with the venv active):
 | CORS errors | Add the frontend URL to `ALLOWED_ORIGINS_STR` |
 | Redis connection refused | `docker start studybuddy-redis` |
 | Password reset email never arrives | Email isn't implemented yet. The reset code is written to the backend log. |
+
+## License
+
+[MIT](LICENSE)

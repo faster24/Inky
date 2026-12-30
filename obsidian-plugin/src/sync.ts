@@ -69,7 +69,7 @@ export type SyncOptions = {
 
 const MAX_ROUNDS = 60
 const MAX_TITLE = 200
-const COPY = " (StudyBuddy copy)"
+const COPY = " (Inky copy)"
 
 export async function hashOf(text: string): Promise<string> {
     const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
@@ -159,7 +159,7 @@ export async function sync(options: SyncOptions): Promise<Problem[]> {
             remember(await api.confirm(id, { path, file_hash: hash, version: page.version, ...keep, properties: now?.properties ?? null }))
         }
 
-        // Changed on both sides. StudyBuddy's text goes to a copy first, so it is safe whatever happens next
+        // Changed on both sides. Inky's text goes to a copy first, so it is safe whatever happens next
         const keepBoth = async (id: string, path: string, page: RemotePage, text: string) => {
             const note = noteToPage(text)
             const theirs = pageToNote(page.content)
@@ -180,7 +180,7 @@ export async function sync(options: SyncOptions): Promise<Problem[]> {
                 drop(a.id)
             } else if (a.type === "emptyPage") {
                 const base = bases.get(a.id)!
-                // Its place may have changed in StudyBuddy; that is still to come
+                // Its place may have changed in Inky; that is still to come
                 remember(await api.empty(a.id, a.version), { path: a.path, title: base.title, parent_id: base.parent_id })
             } else if (a.type === "removeNote") {
                 if (a.hash !== null) {
@@ -213,7 +213,7 @@ export async function sync(options: SyncOptions): Promise<Problem[]> {
                     path: a.path, file_hash: a.base.hash, title: a.title, parent_id: parentId(a.path), content: null, properties: null,
                     read_only_reason: null, base_version: a.page.version,
                 })
-                // Edits and a new title in StudyBuddy are still to come, so keep them visible to the next round
+                // Edits and a new title in Inky are still to come, so keep them visible to the next round
                 remember(saved, {
                     ...(a.page.version !== a.base.version && { version: a.base.version }),
                     ...(a.title === a.page.title && { title: a.base.title }),

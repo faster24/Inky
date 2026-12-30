@@ -7,7 +7,7 @@ import MailService from "@/services/mailService"
 
 const CHECK_EVERY = 30 * 60_000
 
-// Looks for important events in new mail while StudyBuddy is open. Does nothing unless Gmail is connected
+// Looks for important events in new mail while Inky is open. Does nothing unless Gmail is connected
 export function useMailCheck() {
     const navigate = useNavigate()
     const go = useRef(navigate)

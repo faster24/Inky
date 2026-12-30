@@ -25,7 +25,7 @@ export default function Navbar({ leftSlot }: NavbarProps) {
                 {leftSlot}
                 {/* Location label, not a heading: each page owns its own h1 */}
                 <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
-                    <span className="hidden text-muted-foreground sm:inline">StudyBuddy</span>
+                    <span className="hidden text-muted-foreground sm:inline">Inky</span>
                     {current ? (
                         <>
                             <span className="hidden text-muted-foreground/60 sm:inline" aria-hidden="true">/</span>

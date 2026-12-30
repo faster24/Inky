@@ -10,6 +10,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 
+import Inky from "@/components/Inky";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,7 +27,6 @@ import { getErrorMessage } from "@/lib/errors";
 import { cn } from "@/lib/utils";
 import DocumentService from "@/services/documentService";
 import type { DocumentMetadata, DocumentStatus } from "@/types/type";
-import UsageLeft from "@/components/UsageLeft"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -231,7 +231,7 @@ export default function Documents() {
 		<main className="w-full space-y-6">
 			<PageHeader
 				title="Knowledge Base"
-				description="Upload your notes and past papers. StudyBuddy uses them in chat, flashcards and quizzes."
+				description="Upload your notes and past papers. Inky uses them in chat, flashcards and quizzes."
 			/>
 
 			<Card>
@@ -308,7 +308,6 @@ export default function Documents() {
 								{isUploading ? <Spinner className="size-4" /> : <UploadCloud className="size-4" />}
 								{isUploading ? "Processing…" : "Upload"}
 							</Button>
-							<UsageLeft task="upload" />
 							<output
 								id="documents-status-msg"
 								className={cn(
@@ -366,7 +365,7 @@ export default function Documents() {
 						</div>
 					) : documents.length === 0 ? (
 						<div className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-6 py-10 text-center">
-							<FileText className="size-8 text-muted-foreground" aria-hidden="true" />
+							<Inky pose="asleep" className="size-32" />
 							<p className="font-medium">{current ? `No files in ${current.name} yet` : "No files yet"}</p>
 							<p className="max-w-sm text-sm text-muted-foreground">
 								Upload class notes or practice questions, then ask the tutor about them or turn them into a quiz.

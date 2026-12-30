@@ -60,7 +60,7 @@ export default function PersonaSheet({ persona, returnTo, onClose, onSaved, onRe
     }
     const remove = async (target: Persona) => {
         if (await confirm({
-            title: "Delete this persona?", description: `"${target.name}" will be deleted, and workspaces using it go back to StudyBuddy. Its replies stay in your chats.`,
+            title: "Delete this persona?", description: `"${target.name}" will be deleted, and workspaces using it go back to Inky. Its replies stay in your chats.`,
             action: "Delete persona", destructive: true,
         })) void run(async () => {
             await PersonaService.remove(target.id)

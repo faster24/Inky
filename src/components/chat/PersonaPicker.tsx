@@ -3,6 +3,7 @@ import { Bot, ChevronDown, Pencil, Plus } from "lucide-react"
 import { toast } from "sonner"
 
 import PersonaSheet from "@/components/chat/PersonaSheet"
+import { InkyFace } from "@/components/Inky"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -63,7 +64,7 @@ export default function PersonaPicker({ personas, name, disabled, onChange }: Pr
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button ref={triggerRef} type="button" variant="outline" size="sm" disabled={disabled} aria-label={`Persona: ${name}. Change persona`}>
-                        <Bot className="h-4 w-4" />
+                        {selected === built_in[0].id ? <InkyFace className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                         <span className="max-w-40 truncate">{name}</span>
                         <ChevronDown className="h-4 w-4 opacity-60" />
                     </Button>

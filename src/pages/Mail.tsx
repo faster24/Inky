@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import UsageLeft from "@/components/UsageLeft"
 import { getErrorMessage } from "@/lib/errors"
 import { MAIL_UPDATED_EVENT } from "@/lib/events"
 import IntegrationService from "@/services/integrationService"
@@ -120,7 +119,7 @@ export default function Mail() {
                     </div>
                     {findings.length ? <FindingsList findings={findings} onChange={() => void load()} /> : (
                         <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-                            {gmail.permissions.find_events ? "Nothing coming up. New mail is checked while StudyBuddy is open." : "Finding events is switched off in Integrations."}
+                            {gmail.permissions.find_events ? "Nothing coming up. New mail is checked while Inky is open." : "Finding events is switched off in Integrations."}
                         </p>
                     )}
                 </section>
@@ -132,13 +131,10 @@ export default function Mail() {
                     <form className="space-y-2" onSubmit={(e) => void ask(e)}>
                         <Textarea aria-labelledby="ask-heading" value={text} rows={3} maxLength={2000} disabled={isAsking} onChange={(e) => setText(e.target.value)}
                                   placeholder={gmail.permissions.organise ? "Archive this week's newsletters, and reply to Dr. Lin that I'll be there" : "What did Dr. Lin write about the midterm?"} />
-                        <div className="flex flex-wrap items-center gap-3">
-                            <Button type="submit" disabled={isAsking || !text.trim()}>
-                                {isAsking ? <Spinner className="h-4 w-4" /> : null}
-                                {isAsking ? "Working..." : "Ask"}
-                            </Button>
-                            <UsageLeft task="mail" />
-                        </div>
+                        <Button type="submit" disabled={isAsking || !text.trim()}>
+                            {isAsking ? <Spinner className="h-4 w-4" /> : null}
+                            {isAsking ? "Working..." : "Ask"}
+                        </Button>
                     </form>
                     <div aria-live="polite" className="space-y-2">
                         {answer ? (
