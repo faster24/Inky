@@ -492,6 +492,19 @@ export interface AdminUserRow {
     spend: number;
 }
 
+// --- Your AI key ---
+
+export type AiProvider = "openai" | "anthropic" | "gemini" | "openrouter";
+
+export interface AiKey {
+    // False when the server has no INTEGRATIONS_KEY to encrypt keys with
+    available: boolean;
+    // All three are null when no key is saved
+    provider: AiProvider | null;
+    model: string | null;
+    last4: string | null;
+}
+
 // --- Exam plans ---
 
 export interface ExamPlan {
