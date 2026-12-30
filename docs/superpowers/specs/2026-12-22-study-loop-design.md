@@ -43,7 +43,7 @@ Today StudyBuddy is a set of tools a student opens when they remember to. These 
 
 ## Non-goals
 
-Four-grade scheduling, streaks or gamification changes (`apps/progress` stays untouched), storing original files, opening the original PDF, re-processing old documents.
+Four-grade scheduling, streak or daily goal changes (`apps/progress` stays untouched), storing original files, opening the original PDF, re-processing old documents.
 
 ## Left to the builder
 

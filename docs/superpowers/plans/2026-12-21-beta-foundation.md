@@ -8,7 +8,7 @@ Design: [`docs/superpowers/specs/2026-12-21-beta-foundation-design.md`](../specs
 - **Test first** where there's behaviour: write the failing test, make it pass, commit. Backend tests use the `test_db` fixture in `tests/conftest.py`; add any new module that calls `get_database()` to its `targets` list.
 - One commit per task, Conventional Commits.
 - Run `pytest` (backend) and `npm run build` (frontend) before each commit that touches that side.
-- Note: the backend still carries the gamified chat persona ("Elder Wei") and `apps/progress`. Don't touch them here (design non-goal).
+- Note: don't touch the chat persona or `apps/progress` here (design non-goal).
 
 Order: B1 → B2 → B3 → B4 → B5 → B6 → B7 → B8 → F1 → F2 → F3 → F4 → V. B-tasks are sequential; F-tasks need B5–B8 running locally.
 

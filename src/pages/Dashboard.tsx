@@ -32,16 +32,6 @@ type OverviewData = {
     progress: StudyProgress | null
 }
 
-// The backend still names its goals after the old game, so say them plainly here
-const GOALS: Record<string, string> = {
-    win_duel: "Score 70% or more on a quiz",
-    meditate_10: "Review 10 cards",
-    two_topics: "Study 2 different topics",
-    perfect_duel: "Score 100% on a quiz",
-    new_manual: "Make a new quiz or flashcards",
-    keep_streak: "Study something today",
-}
-
 const quickActionHrefs = ["/chat", "/generate-questions", "/flashcards", "/knowledge-base"]
 const quickActions = navItems.filter((item) => quickActionHrefs.includes(item.href))
 
@@ -76,22 +66,19 @@ function Goals({ goals }: { goals: StudyGoal[] }) {
             </CardHeader>
             <CardContent>
                 <ul className="space-y-5">
-                    {goals.map(({ key, title, goal, progress, done }) => {
-                        const label = GOALS[key] ?? title
-                        return (
-                            <li key={key} className="space-y-2">
-                                <div className="flex items-start justify-between gap-3">
-                                    <span className="font-medium">{label}</span>
-                                    {done ? (
-                                        <CheckCircle2 className="size-5 shrink-0 text-success" aria-label="Done" />
-                                    ) : (
-                                        <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{progress} of {goal}</span>
-                                    )}
-                                </div>
-                                <Progress label={label} value={done ? goal : progress} max={goal} />
-                            </li>
-                        )
-                    })}
+                    {goals.map(({ key, title, goal, progress, done }) => (
+                        <li key={key} className="space-y-2">
+                            <div className="flex items-start justify-between gap-3">
+                                <span className="font-medium">{title}</span>
+                                {done ? (
+                                    <CheckCircle2 className="size-5 shrink-0 text-success" aria-label="Done" />
+                                ) : (
+                                    <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{progress} of {goal}</span>
+                                )}
+                            </div>
+                            <Progress label={title} value={progress} max={goal} />
+                        </li>
+                    ))}
                 </ul>
             </CardContent>
         </Card>
@@ -154,7 +141,7 @@ export default function Dashboard() {
             QuizService.list(),
             FlashcardService.list({ limit: 1 }),
             FlashcardService.due(1),
-            ProgressService.get(),
+            ProgressService.today(),
         ]).then(([user, documents, quizzes, flashcards, due, progress]) => {
             if (!active) {
                 return
@@ -206,7 +193,7 @@ export default function Dashboard() {
                 ) : (
                     <>
                         <TodayCard card={data.dueCard} dueTotal={data.dueTotal} hasCards={data.flashcardTotal !== 0} />
-                        {data.progress ? <Goals goals={data.progress.missions} /> : null}
+                        {data.progress ? <Goals goals={data.progress.goals} /> : null}
                     </>
                 )}
             </section>

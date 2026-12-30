@@ -154,7 +154,7 @@ Use the part 1 approach: a throwaway database, one process serving both API and 
 
 ## Known limits
 
-- Inserted chat answers keep Elder Wei's wording. They're copies of what chat said; the plain voice applies to page AI (part 3).
+- Inserted chat answers keep the chat persona's wording. They're copies of what chat said; the plain voice applies to page AI (part 3).
 - Chat sources keep only the roughly 200-character snippet that chat stored. Save the passage itself to keep all of it.
 - If a document moves to another workspace, its existing favorites stay where they were saved. Starring the same passage again saves it in the new workspace too.
 - Re-running `scripts/rechunk_documents.py` can make "Open" land on a nearby passage. The saved text doesn't change.

@@ -62,7 +62,7 @@ Knowledge Base = source material. Notebook = the student's own work. The chat tu
 ## 3. Page AI
 
 - **Actions** on a selection or focused block: Explain this, Rewrite, Make shorter, Give an example, Translate, Quiz me on this. An empty line can start new writing.
-- **Voice:** plain and neutral everywhere. Elder Wei stays in chat. Text meant for the page follows the student's own tone and language. Workspace instructions still apply.
+- **Voice:** plain and neutral everywhere. The persona a student picks is only for chat. Text meant for the page follows the student's own tone and language. Workspace instructions still apply.
 - **What it reads:**
 
 | Action | Given |
