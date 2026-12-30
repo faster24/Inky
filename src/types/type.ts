@@ -472,12 +472,6 @@ export interface QuizAttemptResponse {
     created_at: string;
 }
 
-// --- Usage ---
-
-export type UsageTask = "chat" | "flashcards" | "quizzes" | "notebook" | "mail" | "mail_check" | "upload";
-
-export type UsageToday = { unlimited: boolean } & Record<UsageTask, { used: number; limit: number }>;
-
 // --- Admin ---
 
 export interface AdminOverview {

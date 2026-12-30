@@ -161,7 +161,7 @@ export default function WorkspacesSettings() {
                     <CardTitle>Workspaces</CardTitle>
                     <CardDescription>
                         One per subject. Each keeps its own documents, chats, flashcards, quizzes and exam plans, and the
-                        tutor follows its instructions. Daily limits are shared across all of them.
+                        tutor follows its instructions.
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5">

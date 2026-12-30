@@ -20,7 +20,6 @@ import { getErrorMessage } from "@/lib/errors";
 import AuthService from "@/services/authService";
 import FlashcardService from "@/services/flashcardService";
 import type { Flashcard as FlashcardItem } from "@/types/type.ts";
-import UsageLeft from "@/components/UsageLeft"
 import SourceLink from "@/components/SourceLink"
 
 const initialFormState = {
@@ -202,7 +201,6 @@ export default function FlashcardPage() {
                             {isGenerating ? <Spinner className="h-4 w-4" /> : <Layers3 className="h-4 w-4" />}
                             {isGenerating ? "Generating..." : "Generate Flashcards"}
                         </Button>
-                        <UsageLeft task="flashcards" />
                     </form>
                 </CardContent>
             </Card>
