@@ -1,6 +1,5 @@
-import axios, { type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
+import axios, { type InternalAxiosRequestConfig } from "axios";
 import { toast } from "sonner";
-import type {RefreshTokenResponse} from "@/types/type.ts";
 import { getWorkspaceId } from "@/lib/workspace";
 
 const API_PREFIX = (import.meta.env.VITE_API_PREFIX || "/api").trim();
@@ -20,56 +19,20 @@ const instance = axios.create({
     }
 });
 
-// Request interceptor - Add token to requests
-instance.interceptors.request.use(
-    (config: InternalAxiosRequestConfig) => {
-        const token = localStorage.getItem('access_token');
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-        const workspaceId = getWorkspaceId();
-        if (workspaceId) {
-            config.headers["X-Workspace-Id"] = workspaceId;
-        }
-        return config;
-    },
-    (error: unknown) => {
-        toast.error("Request failed. Please try again.");
-        return Promise.reject(error);
+// Every request says which workspace it's about
+instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+    const workspaceId = getWorkspaceId();
+    if (workspaceId) {
+        config.headers["X-Workspace-Id"] = workspaceId;
     }
-);
-
-// Token refresh queue management
-let isRefreshing = false;
-
-interface QueueEntry {
-    resolve: (token: string) => void;
-    reject: (error: unknown) => void;
-}
-
-let failedQueue: QueueEntry[] = [];
-
-const processQueue = (error: unknown, token: string | null = null): void => {
-    failedQueue.forEach((prom) => {
-        if (error) {
-            prom.reject(error);
-        } else {
-            prom.resolve(token!);
-        }
-    });
-    failedQueue = [];
-};
+    return config;
+});
 
 declare module "axios" {
     interface AxiosRequestConfig {
         // Set when the caller shows its own inline error, so the global toast doesn't duplicate it
         silent?: boolean;
     }
-}
-
-// Extend AxiosRequestConfig to support retry flag
-interface RetryableRequestConfig extends AxiosRequestConfig {
-    _retry?: boolean;
 }
 
 // Extract a readable message from error responses
@@ -95,93 +58,16 @@ const getErrorMessage = (err: {
     }
 };
 
-// Response interceptor - Handle token refresh
+// Show a toast for every error the caller doesn't show itself
 instance.interceptors.response.use(
     (res) => res,
-    async (err: {
+    (err: {
         response?: { status: number; data?: { detail?: string; message?: string } };
-        config: InternalAxiosRequestConfig & RetryableRequestConfig;
+        config?: InternalAxiosRequestConfig;
     }) => {
-        const originalRequest = err.config;
-
-        // Handle 401 errors (unauthorized)
-        if (
-            err.response &&
-            err.response.status === 401 &&
-            !originalRequest._retry &&
-            !originalRequest.url?.includes("/auth/login") &&
-            !originalRequest.url?.includes("/auth/refresh")
-        ) {
-            originalRequest._retry = true;
-
-            // If already refreshing, queue this request
-            if (isRefreshing) {
-                return new Promise<string>(function (resolve, reject) {
-                    failedQueue.push({ resolve, reject });
-                })
-                    .then((token) => {
-                        originalRequest.headers!.Authorization = "Bearer " + token;
-                        return instance(originalRequest);
-                    })
-                    .catch((e: unknown) => Promise.reject(e));
-            }
-
-            isRefreshing = true;
-            const refresh = localStorage.getItem("refresh_token");
-
-            if (!refresh) {
-                isRefreshing = false;
-                localStorage.removeItem("access_token");
-                localStorage.removeItem("refresh_token");
-                toast.error("Session expired. Please log in again.");
-                window.location.href = "/login";
-                return Promise.reject(err);
-            }
-
-            try {
-                const resp = await axios.post<RefreshTokenResponse>(
-                    `${API_BASE_URL}/auth/refresh`,
-                    { refresh_token: refresh }
-                );
-
-                const newAccess = resp.data.id_token;
-
-                localStorage.setItem("access_token", newAccess);
-                if (resp.data.refresh_token) {
-                    localStorage.setItem("refresh_token", resp.data.refresh_token);
-                }
-
-                instance.defaults.headers.common.Authorization = "Bearer " + newAccess;
-                processQueue(null, newAccess);
-                isRefreshing = false;
-
-                originalRequest.headers!.Authorization = "Bearer " + newAccess;
-                return instance(originalRequest);
-
-            } catch (refreshError: unknown) {
-                processQueue(refreshError, null);
-                isRefreshing = false;
-
-                localStorage.removeItem("access_token");
-                localStorage.removeItem("refresh_token");
-                toast.error("Session expired. Please log in again.");
-                window.location.href = "/login";
-
-                return Promise.reject(refreshError);
-            }
+        if (!err.config?.silent) {
+            toast.error(err.response ? getErrorMessage(err) : "Inky's backend isn't answering. Check that it's running.");
         }
-
-        // Show error toast for all non-401 errors (and 401 on login/refresh)
-        if (originalRequest?.silent) {
-            return Promise.reject(err);
-        }
-        if (err.response) {
-            toast.error(getErrorMessage(err));
-        } else {
-            // Network error / no response
-            toast.error("Network error. Please check your connection.");
-        }
-
         return Promise.reject(err);
     }
 );

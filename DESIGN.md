@@ -92,8 +92,8 @@ White cards on the light grey page with `shadow-soft`. No outline around cards; 
 
 Inky is an ink drop with a bow tie, drawn in `src/components/Inky.tsx`. `public/Logo.svg` is the same face.
 
-- **`InkyFace`** is the logo: the sidebar, sign-in, the browser tab, and beside Inky's own replies. Other personas keep the robot icon.
-- **`Inky`** is the full drawing, for moments with nothing to read yet: waving on an empty chat, reading while an answer is written, asleep when there are no files.
+- **`InkyFace`** is the logo: the sidebar, the browser tab, and beside Inky's own replies. Other personas keep the robot icon.
+- **`Inky`** is the full drawing, for moments with nothing to read yet: waving on an empty chat and when asking which account to open, reading while an answer is written, asleep when there are no files or the backend isn't running.
 - Its purple, yellow and coral are for the mascot only. In dark mode the body turns yellow, so it stands out.
 - It is decoration: text beside it always says the same thing. It doesn't move.
 - Notebook pages, flashcards, quizzes and documents stay free of it.

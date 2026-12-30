@@ -1,92 +1,38 @@
 // --- Enums ---
 
-export type UserRole = "admin" | "teacher" | "student";
 export type DocumentStatus = "pending" | "processing" | "completed" | "failed";
 export type DocumentType = "pdf" | "text" | "md";
 
-// --- Auth ---
-
-export interface UserCreate {
-    email: string;
-    password: string;
-    display_name?: string | null;
-}
-
-export interface UserLogin {
-    email: string;
-    password: string;
-}
-
-export interface UserResponse {
-    uid: string;
-    email: string;
-    email_verified: boolean;
-    display_name?: string | null;
-    photo_url?: string | null;
-    provider_id: string;
-    created_at: string;
-    role?: UserRole | null;
-}
+// --- You ---
 
 export interface User {
     uid: string;
-    email: string;
-    email_verified: boolean;
     display_name?: string | null;
-    photo_url?: string | null;
-    provider_id: string;
+    // Only accounts from when Inky had sign-in have one
+    email: string | null;
     created_at: string;
-    last_sign_in_at?: string | null;
-    role?: UserRole | null;
 }
 
-export interface LoginTokens {
-    access_token?: string;
-    refresh_token: string;
-    id_token: string;
-    expires_in?: number;
-    token_type?: string;
+export interface Account {
+    uid: string;
+    display_name: string | null;
+    email: string | null;
+    pages: number;
+    files: number;
+    chats: number;
 }
 
-export interface LoginResponse {
-    user: UserResponse;
-    tokens: LoginTokens;
-}
-
-export interface RefreshTokenRequest {
-    refresh_token: string;
-}
-
-export interface RefreshTokenResponse {
-    id_token: string;
-    access_token: string;
-    refresh_token: string;
-    expires_in: number;
-    token_type: string;
-}
-
-export interface PasswordResetRequest {
-    email: string;
-}
-
-export interface PasswordResetConfirm {
-    oob_code: string;
-    new_password: string;
+export interface Accounts {
+    // Null when there are several and none is picked yet
+    current: string | null;
+    accounts: Account[];
 }
 
 export interface UpdateProfileRequest {
     display_name?: string | null;
 }
 
-export interface SetRoleRequest {
-    role: UserRole;
-}
-
 export interface MessageResponse {
-    message: string;
-}
-
-export interface DashboardResponse {
     message: string;
 }
 
@@ -471,28 +417,17 @@ export interface QuizAttemptResponse {
     created_at: string;
 }
 
-// --- Admin ---
+// --- Your AI ---
 
-export interface AdminOverview {
-    spend_today: number;
-    cap: number;
-    active_users_today: number;
-    paused: boolean;
+export type AiChoice = "claude" | "codex" | "gemini" | "key" | "server";
+
+export interface Ai {
+    // Null when nothing is set up
+    using: AiChoice | null;
+    clis: { id: "claude" | "codex" | "gemini"; name: string; login: string; installed: boolean }[];
+    // Only with LLM_MODE=api in the backend's .env. In US dollars
+    server: { spend_today: number; cap: number } | null;
 }
-
-export interface AdminUserRow {
-    uid: string;
-    email: string;
-    display_name: string | null;
-    role: UserRole | null;
-    blocked: boolean;
-    messages: number;
-    sets: number;
-    uploads: number;
-    spend: number;
-}
-
-// --- Your AI key ---
 
 export type AiProvider = "openai" | "anthropic" | "gemini" | "openrouter";
 

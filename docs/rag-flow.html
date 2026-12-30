@@ -255,7 +255,7 @@
       <div class="arrow" data-id="e-prompt"></div>
       <div class="node llm" data-id="llm">
         <h3>LLM</h3>
-        <ul><li>Local CLI (claude / codex / gemini)</li><li>your subscription</li><li>chat text / quiz JSON</li></ul>
+        <ul><li>Claude Code / Codex / Gemini CLI</li><li>or your API key</li><li>chat text / quiz JSON</li></ul>
       </div>
       <div class="arrow" data-id="e-llm"></div>
       <div class="node" data-id="cite">
@@ -308,11 +308,11 @@
     { ids: ["embedB", "embedA", "e-question"], title: "7 · Embed the query, with the same model",
       text: "The query must be embedded by the same model as the documents. Vectors are only comparable inside the same embedding space." },
     { ids: ["search", "db", "e-embedB", "e-read"], title: "8 · Vector search",
-      text: "Two searches: the student's own chunks (pre-filtered by user_id, so users never see each other's notes) and the shared question bank. Top-k by cosine; anything below 0.62 is dropped so weak matches don't add noise." },
+      text: "Two searches: the student's own chunks (pre-filtered to their account) and the question bank. Top-k by cosine; anything below 0.62 is dropped so weak matches don't add noise." },
     { ids: ["prompt", "e-search"], title: "9 · Build the prompt",
       text: "Retrieved sources are numbered [S1]…[Sn] and injected into the tutor system prompt. The server keeps a map from each label to its chunk id and quote." },
     { ids: ["llm", "e-prompt"], title: "10 · LLM generation",
-      text: "The backend runs the logged-in CLI (claude, codex or gemini, picked in Settings) in an empty temp dir with tools off, prompt on stdin. Chat gets text; quiz/flashcards ask for JSON. CLI errors map to friendly messages, including a login hint." },
+      text: "The backend asks the AI picked in Settings. A CLI (Claude Code, Codex or Gemini) runs in an empty temp dir with tools off, prompt on stdin; an API key goes through LiteLLM. Chat gets text; quiz/flashcards ask for JSON. CLI errors map to friendly messages, including a login hint." },
     { ids: ["cite", "answer", "e-llm", "e-cite"], title: "11 · Citation check → answer",
       text: "The model cites labels; the server resolves only labels it actually issued, so invented citations are dropped. The answer goes back with verifiable sources (document id + quote)." },
     { ids: null, title: "Whole picture",
