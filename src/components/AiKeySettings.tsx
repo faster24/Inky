@@ -121,7 +121,7 @@ export default function AiKeySettings() {
                 <CardTitle>Your AI key</CardTitle>
                 <CardDescription>
                     Optional. AI features use your own account at an AI provider, which bills you for them. That includes
-                    looking for events in new mail, every 15 minutes while StudyBuddy is open, if Gmail is connected.
+                    looking for events in new mail, every 15 minutes while Inky is open, if Gmail is connected.
                 </CardDescription>
             </CardHeader>
             <CardContent>

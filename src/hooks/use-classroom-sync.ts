@@ -5,7 +5,7 @@ import ClassroomService from "@/services/classroomService"
 
 const CHECK_EVERY = 30 * 60_000
 
-// Copies new homework while StudyBuddy is open. Does nothing unless Google Classroom is connected
+// Copies new homework while Inky is open. Does nothing unless Google Classroom is connected
 export function useClassroomSync() {
     useEffect(() => {
         // Errors stay quiet here: the Classroom page shows them when the student looks

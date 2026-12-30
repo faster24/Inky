@@ -27,7 +27,7 @@ async function send<T>(server: string, key: string | null, method: string, path:
     if (response.status >= 400) {
         let detail: unknown
         try { detail = (response.json as { detail?: unknown }).detail } catch { /* not JSON */ }
-        throw new ApiError(response.status, typeof detail === "string" ? detail : "StudyBuddy couldn't take this note.")
+        throw new ApiError(response.status, typeof detail === "string" ? detail : "Inky couldn't take this note.")
     }
     return (response.status === 204 ? undefined : response.json) as T
 }

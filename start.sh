@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start StudyBuddy RAG: FastAPI backend (port 8000) + Vite frontend (port 5173).
+# Start Inky: FastAPI backend (port 8000) + Vite frontend (port 5173).
 # Usage: ./start.sh [--install]   (--install forces dependency install)
 
 set -euo pipefail

@@ -40,7 +40,7 @@ export function saveChoices(old: Pick<CalendarEventFields, "start" | "repeat">, 
     return { scopes: otherDay && severalDays ? ["this"] : ["this", "following", "all"], repeat: old.repeat }
 }
 
-// Reminders whose time has come. `late` ones came while StudyBuddy was closed or the computer was asleep.
+// Reminders whose time has come. `late` ones came while Inky was closed or the computer was asleep.
 export function dueReminders<T extends { at: string }>(reminders: T[], now: number): { onTime: T[]; late: T[]; later: T[] } {
     const out = { onTime: [] as T[], late: [] as T[], later: [] as T[] }
     for (const r of reminders) {

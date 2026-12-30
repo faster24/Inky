@@ -16,7 +16,7 @@ const ACTIONS = { disconnected: "Set up", connected: "Manage", reconnect: "Recon
 const PERMISSIONS: [keyof IntegrationPermissions, string, string][] = [
     ["find_events", "Find important events", "Looks for exams, deadlines and changes in new mail."],
     ["organise", "Organise and draft", "Archives, labels and drafts replies when you ask."],
-    ["send", "Send after I approve", "Adds a Send button; nothing goes out unless you press it. Google allows organising and sending together, so while this is off StudyBuddy blocks sending itself."],
+    ["send", "Send after I approve", "Adds a Send button; nothing goes out unless you press it. Google allows organising and sending together, so while this is off Inky blocks sending itself."],
 ]
 
 export default function GmailIntegration({ gmail, onChange }: { gmail: Integration; onChange: (gmail: Integration | null) => void }) {
@@ -72,7 +72,7 @@ export default function GmailIntegration({ gmail, onChange }: { gmail: Integrati
 
             {status === "connected" ? (
                 <fieldset className="space-y-4" disabled={busy}>
-                    <legend className="mb-3 text-sm font-medium">What StudyBuddy may do</legend>
+                    <legend className="mb-3 text-sm font-medium">What Inky may do</legend>
                     {PERMISSIONS.map(([key, label, help]) => (
                         <div key={key} className="flex items-start gap-3">
                             <Checkbox id={`gmail-${key}`} className="mt-0.5" checked={gmail.permissions[key]} aria-describedby={`gmail-${key}-help`}
@@ -88,7 +88,7 @@ export default function GmailIntegration({ gmail, onChange }: { gmail: Integrati
             ) : null}
 
             <p className="text-sm text-muted-foreground">
-                Your mail's text is sent to the AI service StudyBuddy uses. StudyBuddy keeps short quotes from what it finds, not whole mails.
+                Your mail's text is sent to the AI service Inky uses. Inky keeps short quotes from what it finds, not whole mails.
             </p>
 
             <div className="flex flex-wrap gap-2">

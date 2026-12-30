@@ -113,7 +113,7 @@ function TaskForm({ task, onClose, onSaved, onRemoved }: { task: Task; onClose: 
                             <Select id="task-remind" value={form.remind_minutes} aria-describedby="task-remind-help" onChange={(e) => remindAt(Number(e.target.value) as TaskFields["remind_minutes"])}>
                                 {(form.due_time ? REMIND : DAY_REMIND).map(([minutes, label]) => <option key={minutes} value={minutes}>{label}</option>)}
                             </Select>
-                            <p id="task-remind-help" className="text-sm text-muted-foreground">Only while StudyBuddy is open.</p>
+                            <p id="task-remind-help" className="text-sm text-muted-foreground">Only while Inky is open.</p>
                         </Field>
                     ) : null}
                     <fieldset className="space-y-2">
@@ -177,7 +177,7 @@ export default function TaskSheet({ card, onClose, onMove, onSaved, onRemoved }:
                 <div className="space-y-2">
                     <ColumnField value={h.column} disabled={h.status === "done"} onChange={onMove} />
                     {h.status === "done" ? <p className="text-sm text-muted-foreground">Handed in on Classroom, so it stays in Done.</p> : null}
-                    {notHandedIn(card) ? <p className="text-sm text-muted-foreground">Not handed in on Classroom. StudyBuddy can't hand it in for you.</p> : null}
+                    {notHandedIn(card) ? <p className="text-sm text-muted-foreground">Not handed in on Classroom. Inky can't hand it in for you.</p> : null}
                 </div>
                 {h.text ? <p className="whitespace-pre-wrap break-words text-sm">{h.text}</p> : null}
                 <Attachments files={h.files} />

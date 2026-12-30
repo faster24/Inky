@@ -83,7 +83,7 @@ export default function ObsidianSetup({ setup, onChange, links, free, onLeave }:
                 <>
                     {canInstall() ? (
                         <>
-                            <p>Pick your vault, the folder that holds your notes. StudyBuddy puts the plugin in it.</p>
+                            <p>Pick your vault, the folder that holds your notes. Inky puts the plugin in it.</p>
                             <Button type="button" className="h-10" variant={installed ? "outline" : "default"} disabled={busy} onClick={() => void install()}>
                                 {busy ? <Spinner className="h-4 w-4" /> : null}
                                 {installed ? "Install in another vault" : "Install in Obsidian"}
@@ -94,7 +94,7 @@ export default function ObsidianSetup({ setup, onChange, links, free, onLeave }:
                                         <span className="font-medium">Installed in {installed.vault}.</span> Now restart Obsidian.{" "}
                                         {installed.enabled
                                             ? "If you've never used community plugins in this vault, turn them on in Settings, under Community plugins."
-                                            : "Then turn on StudyBuddy Sync in Settings, under Community plugins."}
+                                            : "Then turn on Inky Sync in Settings, under Community plugins."}
                                     </p>
                                 ) : null}
                             </div>
@@ -104,7 +104,7 @@ export default function ObsidianSetup({ setup, onChange, links, free, onLeave }:
                             <ol className="list-decimal space-y-2 pl-5">
                                 <li>Download <a className="text-primary underline" href="/obsidian-plugin/studybuddy-sync.zip" download>the plugin</a>.</li>
                                 <li>In Obsidian's settings, open Community plugins, click the folder icon and extract the zip there.</li>
-                                <li>Restart Obsidian and turn on StudyBuddy Sync in the same place.</li>
+                                <li>Restart Obsidian and turn on Inky Sync in the same place.</li>
                             </ol>
                             <p className="text-muted-foreground">Chrome and Edge on a computer can do this for you.</p>
                         </>
@@ -141,7 +141,7 @@ export default function ObsidianSetup({ setup, onChange, links, free, onLeave }:
                     <details>
                         <summary className="cursor-pointer py-2 font-medium">Nothing happens?</summary>
                         <div className="space-y-2">
-                            <p>Paste this code in Obsidian's settings, under StudyBuddy Sync. It works once, for 10 minutes. Don't share it.</p>
+                            <p>Paste this code in Obsidian's settings, under Inky Sync. It works once, for 10 minutes. Don't share it.</p>
                             <div className="flex gap-2">
                                 <Input readOnly value={code} aria-label="Code for Obsidian" className="h-10 font-mono text-xs" onFocus={(e) => e.target.select()} />
                                 <Button type="button" variant="outline" className="h-10" onClick={() => void copy()}>Copy</Button>

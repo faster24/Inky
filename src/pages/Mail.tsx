@@ -119,7 +119,7 @@ export default function Mail() {
                     </div>
                     {findings.length ? <FindingsList findings={findings} onChange={() => void load()} /> : (
                         <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-                            {gmail.permissions.find_events ? "Nothing coming up. New mail is checked while StudyBuddy is open." : "Finding events is switched off in Integrations."}
+                            {gmail.permissions.find_events ? "Nothing coming up. New mail is checked while Inky is open." : "Finding events is switched off in Integrations."}
                         </p>
                     )}
                 </section>

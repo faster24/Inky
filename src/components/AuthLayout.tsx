@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react"
-import { GraduationCap } from "lucide-react"
 
 import IndexCard from "@/components/IndexCard"
+import { InkyFace } from "@/components/Inky"
 import { ModeToggle } from "@/components/ModeToggle.tsx"
 import { Button } from "@/components/ui/button"
 
@@ -12,8 +12,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div className="grid min-h-dvh lg:grid-cols-2">
             <aside className="hidden bg-muted p-10 lg:flex lg:flex-col lg:justify-between lg:gap-10">
                 <div className="flex items-center gap-2.5">
-                    <GraduationCap className="size-6 text-primary" aria-hidden="true" />
-                    <span className="text-lg font-bold tracking-tight">StudyBuddy</span>
+                    <InkyFace className="size-9" />
+                    <span className="text-lg font-bold tracking-tight">Inky</span>
                 </div>
                 <div className="w-full max-w-lg space-y-8">
                     <p className="text-balance text-4xl font-bold leading-tight tracking-tight">
@@ -43,8 +43,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                     <ModeToggle />
                 </div>
                 <div className="flex items-center gap-2 lg:hidden">
-                    <GraduationCap className="size-6 text-primary" aria-hidden="true" />
-                    <span className="text-lg font-bold tracking-tight">StudyBuddy</span>
+                    <InkyFace className="size-9" />
+                    <span className="text-lg font-bold tracking-tight">Inky</span>
                 </div>
                 {children}
             </main>

@@ -52,7 +52,7 @@ function LinkedFolder({ link, onChange }: { link: ObsidianLink; onChange: () => 
                 <div className="space-y-1">
                     <label htmlFor={`tutor-${link.id}`} className="cursor-pointer text-sm font-medium">Let the tutor use these notes</label>
                     <p id={`tutor-${link.id}-help`} className="text-sm text-muted-foreground">
-                        For answers, quizzes and flashcards. Sends their text to the AI service StudyBuddy uses, from the next sync.
+                        For answers, quizzes and flashcards. Sends their text to the AI service Inky uses, from the next sync.
                     </p>
                 </div>
             </div>
