@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { Layers3, ListChecks } from "lucide-react"
 
+import UsageLeft from "@/components/UsageLeft"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -73,6 +74,7 @@ export default function StudyPanel({ request, making, error, onMake }: StudyPane
             <Button type="submit" disabled={!ready}>
                 {making ? <Spinner className="size-4" /> : quiz ? <ListChecks className="size-4" /> : <Layers3 className="size-4" />} {quiz ? "Make a quiz" : "Make flashcards"}
             </Button>
+            <UsageLeft task={quiz ? "quizzes" : "flashcards"} />
             {making ? <p role="status" className="text-sm text-muted-foreground">Working… this can take a minute. You can close this panel, but keep the page open so it can be added.</p> : null}
             {error ? <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert> : null}
         </form>

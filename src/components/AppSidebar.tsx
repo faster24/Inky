@@ -5,25 +5,28 @@ import {
     SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
     SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail,
 } from "@/components/ui/sidebar"
-import { Link, useLocation } from "react-router-dom"
+import { LogOut } from "lucide-react"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react";
 import AuthService from "@/services/authService";
 import IntegrationService from "@/services/integrationService";
 import { isNavItemActive, navGroups } from "@/lib/navigation";
 import { INTEGRATIONS_UPDATED_EVENT, PROFILE_UPDATED_EVENT } from "@/lib/events";
 import { cn } from "@/lib/utils";
+import { setWorkspaceId } from "@/lib/workspace";
 import { InkyFace } from "@/components/Inky";
 import WorkspaceSwitcher from "@/components/WorkspaceSwitcher";
 import type { User } from "@/types/type.ts";
 
 const getInitials = (user: User | null): string => {
-    const source = user?.display_name?.trim() || user?.email || "Me"
+    const source = user?.display_name?.trim() || user?.email || "?"
     const parts = source.split(/[\s@._-]+/).filter(Boolean)
     return (parts.length > 1 ? parts[0][0] + parts[1][0] : source.slice(0, 2)).toUpperCase()
 }
 
 export function AppSidebar() {
     const location = useLocation()
+    const navigate = useNavigate()
     const [user, setUser] = useState<User | null>(null)
 
     useEffect(() => {
@@ -55,6 +58,18 @@ export function AppSidebar() {
         }
     }, [])
 
+    const handleLogout = async () => {
+        try {
+            await AuthService.logout()
+        } catch {
+            localStorage.removeItem("access_token")
+            localStorage.removeItem("refresh_token")
+            setWorkspaceId(null, true)
+        }
+
+        navigate("/login", { replace: true })
+    }
+
     return (
         <Sidebar collapsible="icon">
             <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
@@ -77,7 +92,7 @@ export function AppSidebar() {
                         <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
-                                {group.items.filter((item) => !item.notInSidebar && (!item.needsClassroom || hasClassroom)).map((item) => {
+                                {group.items.filter((item) => !item.notInSidebar && (!item.needsClassroom || hasClassroom) && (!item.adminOnly || user?.role === "admin")).map((item) => {
                                     const isActive = isNavItemActive(item, location.pathname)
                                     return (
                                         <SidebarMenuItem key={item.href}>
@@ -96,22 +111,30 @@ export function AppSidebar() {
                 ))}
             </SidebarContent>
 
-            <SidebarFooter>
+            <SidebarFooter className="gap-1">
                 {user ? (
                     <Link
                         to="/settings"
                         className="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-                        title="Settings"
+                        title="Account settings"
                     >
                         <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-xs font-semibold text-sidebar-accent-foreground" aria-hidden="true">
                             {getInitials(user)}
                         </div>
                         <div className="min-w-0 leading-tight group-data-[collapsible=icon]:hidden">
-                            <p className="truncate text-sm font-medium">{user.display_name || "Your profile"}</p>
-                            {user.email ? <p className="truncate text-xs text-sidebar-foreground/70">{user.email}</p> : null}
+                            <p className="truncate text-sm font-medium">{user.display_name || "Student"}</p>
+                            <p className="truncate text-xs text-sidebar-foreground/70">{user.email}</p>
                         </div>
                     </Link>
                 ) : null}
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton onClick={handleLogout} tooltip="Log out" className="text-sidebar-foreground/80">
+                            <LogOut className="size-4" />
+                            <span>Log out</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
             </SidebarFooter>
             <SidebarRail />
         </Sidebar>

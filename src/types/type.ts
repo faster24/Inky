@@ -1,38 +1,93 @@
 // --- Enums ---
 
+export type UserRole = "admin" | "teacher" | "student";
 export type DocumentStatus = "pending" | "processing" | "completed" | "failed";
 export type DocumentType = "pdf" | "text" | "md";
 
-// --- You ---
+// --- Auth ---
+
+export interface UserCreate {
+    email: string;
+    password: string;
+    display_name?: string | null;
+    invite_code: string;
+}
+
+export interface UserLogin {
+    email: string;
+    password: string;
+}
+
+export interface UserResponse {
+    uid: string;
+    email: string;
+    email_verified: boolean;
+    display_name?: string | null;
+    photo_url?: string | null;
+    provider_id: string;
+    created_at: string;
+    role?: UserRole | null;
+}
 
 export interface User {
     uid: string;
+    email: string;
+    email_verified: boolean;
     display_name?: string | null;
-    // Only accounts from when Inky had sign-in have one
-    email: string | null;
+    photo_url?: string | null;
+    provider_id: string;
     created_at: string;
+    last_sign_in_at?: string | null;
+    role?: UserRole | null;
 }
 
-export interface Account {
-    uid: string;
-    display_name: string | null;
-    email: string | null;
-    pages: number;
-    files: number;
-    chats: number;
+export interface LoginTokens {
+    access_token?: string;
+    refresh_token: string;
+    id_token: string;
+    expires_in?: number;
+    token_type?: string;
 }
 
-export interface Accounts {
-    // Null when there are several and none is picked yet
-    current: string | null;
-    accounts: Account[];
+export interface LoginResponse {
+    user: UserResponse;
+    tokens: LoginTokens;
+}
+
+export interface RefreshTokenRequest {
+    refresh_token: string;
+}
+
+export interface RefreshTokenResponse {
+    id_token: string;
+    access_token: string;
+    refresh_token: string;
+    expires_in: number;
+    token_type: string;
+}
+
+export interface PasswordResetRequest {
+    email: string;
+}
+
+export interface PasswordResetConfirm {
+    oob_code: string;
+    new_password: string;
 }
 
 export interface UpdateProfileRequest {
     display_name?: string | null;
 }
 
+export interface SetRoleRequest {
+    role: UserRole;
+}
+
 export interface MessageResponse {
+    message: string;
+}
+
+export interface DashboardResponse {
     message: string;
 }
 
@@ -417,27 +472,47 @@ export interface QuizAttemptResponse {
     created_at: string;
 }
 
-// --- Your AI ---
+// --- Usage ---
 
-export type AiChoice = "claude" | "codex" | "gemini" | "key" | "server";
+export type UsageTask = "chat" | "flashcards" | "quizzes" | "notebook" | "mail" | "mail_check" | "upload";
 
-export interface Ai {
-    // Null when nothing is set up
-    using: AiChoice | null;
-    clis: { id: "claude" | "codex" | "gemini"; name: string; login: string; installed: boolean }[];
-    // Only with LLM_MODE=api in the backend's .env. In US dollars
-    server: { spend_today: number; cap: number } | null;
+export type UsageToday = { unlimited: boolean } & Record<UsageTask, { used: number; limit: number }>;
+
+// --- Admin ---
+
+export interface AdminOverview {
+    spend_today: number;
+    cap: number;
+    active_users_today: number;
+    paused: boolean;
 }
 
-export type AiProvider = "openai" | "anthropic" | "gemini" | "openrouter";
+export interface InviteCode {
+    code: string;
+    max_uses: number;
+    used: number;
+    expires_at: string | null;
+    disabled: boolean;
+    created_at: string;
+}
 
-export interface AiKey {
-    // False when the server has no INTEGRATIONS_KEY to encrypt keys with
-    available: boolean;
-    // All three are null when no key is saved
-    provider: AiProvider | null;
-    model: string | null;
-    last4: string | null;
+export interface InviteCreateRequest {
+    code?: string;
+    max_uses: number;
+    expires_at?: string;
+}
+
+export interface AdminUserRow {
+    uid: string;
+    email: string;
+    display_name: string | null;
+    role: UserRole | null;
+    invite_code: string | null;
+    blocked: boolean;
+    messages: number;
+    sets: number;
+    uploads: number;
+    spend: number;
 }
 
 // --- Exam plans ---

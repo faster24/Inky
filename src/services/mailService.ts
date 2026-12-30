@@ -1,4 +1,4 @@
-import { TIMEZONE } from "@/lib/events";
+import { TIMEZONE, USAGE_UPDATED_EVENT } from "@/lib/events";
 import type { MailAction, MailAnswer, MailFinding } from "@/types/type.ts";
 import instance from "./instance";
 
@@ -35,6 +35,7 @@ const MailService = {
 
     ask: async (text: string): Promise<MailAnswer> => {
         const { data } = await instance.post<MailAnswer>("/mail/ask", { text, tz: TIMEZONE }, { silent: true });
+        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         return data;
     },
 

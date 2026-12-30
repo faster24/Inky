@@ -1,7 +1,6 @@
 import type { AxiosError } from "axios"
 import { type FormEvent, type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react"
 import { Bot, Check, Copy, FileText, Send, Trash2, User, X } from "lucide-react"
-import { Link } from "react-router-dom"
 import { toast } from "sonner"
 
 import Inky, { InkyFace } from "@/components/Inky"
@@ -12,12 +11,12 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { confirm } from "@/lib/dialogs"
-import { getAccountId } from "@/lib/account"
 import { getErrorMessage } from "@/lib/errors"
 import { cn } from "@/lib/utils"
 import ChatService from "@/services/chatService"
 import PersonaService from "@/services/personaService"
 import type { ChatMessageCreateRequest, ChatMessageResponse, PersonaList } from "@/types/type.ts"
+import UsageLeft from "@/components/UsageLeft"
 import SourceLink from "@/components/SourceLink"
 import PersonaPicker from "@/components/chat/PersonaPicker"
 import SaveFavoriteButton from "@/components/notebook/SaveFavoriteButton"
@@ -39,7 +38,38 @@ const suggestedPrompts = [
     "What are common exam mistakes for",
 ]
 
-const getSessionStorageKey = (): string => `${sessionStorageKeyPrefix}:${getAccountId()}:${getWorkspaceId() ?? "default"}`
+const decodeJwtPayload = (token: string): Record<string, unknown> | null => {
+    const tokenParts = token.split(".")
+    if (tokenParts.length < 2) {
+        return null
+    }
+
+    try {
+        const base64 = tokenParts[1].replace(/-/g, "+").replace(/_/g, "/")
+        const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")
+        const decoded = atob(padded)
+        return JSON.parse(decoded) as Record<string, unknown>
+    } catch {
+        return null
+    }
+}
+
+const getSessionStorageKey = (): string => {
+    const token = localStorage.getItem("access_token")
+
+    if (!token) {
+        return `${sessionStorageKeyPrefix}:anonymous`
+    }
+
+    const payload = decodeJwtPayload(token)
+    const userScope =
+        (typeof payload?.sub === "string" && payload.sub) ||
+        (typeof payload?.user_id === "string" && payload.user_id) ||
+        (typeof payload?.email === "string" && payload.email) ||
+        token
+
+    return `${sessionStorageKeyPrefix}:${userScope}:${getWorkspaceId() ?? "default"}`
+}
 
 const isNotFoundError = (error: unknown): boolean => {
     const status = (error as AxiosError | undefined)?.response?.status
@@ -495,11 +525,7 @@ export default function ChatAgent() {
                 <CardContent className="border-t p-3 md:p-4">
                     {chatError ? (
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                            <p>
-                                {chatError.message}{" "}
-                                {/* The AI's own errors say what to change there */}
-                                {chatError.message.includes("Settings") ? <Link to="/settings#ai" className="font-medium underline underline-offset-4">Open Settings</Link> : null}
-                            </p>
+                            <p>{chatError.message}</p>
                             {chatError.kind === "load" ? (
                                 <Button
                                     type="button"
@@ -548,6 +574,7 @@ export default function ChatAgent() {
                         Enter to send · Shift+Enter for a new line
                         {inputValue.length > maxMessageLength * 0.9 ? ` · ${inputValue.length}/${maxMessageLength}` : ""}
                     </p>
+                    <UsageLeft task="chat" className="mt-1" />
                 </CardContent>
             </Card>
         </main>

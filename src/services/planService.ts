@@ -1,4 +1,4 @@
-import { REVIEW_UPDATED_EVENT } from "@/lib/events";
+import { REVIEW_UPDATED_EVENT, USAGE_UPDATED_EVENT } from "@/lib/events";
 import type { ExamPlan, ExamPlanCreateRequest, Flashcard } from "@/types/type.ts";
 import instance from "./instance";
 
@@ -21,6 +21,7 @@ const PlanService = {
         const { data } = await instance.post<{ plan: ExamPlan; cards: Flashcard[] }>(
             `/plans/${encodeURIComponent(planId)}/today`, null, { silent: true },
         );
+        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         window.dispatchEvent(new Event(REVIEW_UPDATED_EVENT));
         return data;
     },

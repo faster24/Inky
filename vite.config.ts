@@ -24,12 +24,11 @@ export default defineConfig(({ mode }) => {
 			},
 		},
 		server: {
-			open: true,
+			open: "/login",
 			proxy: {
 				[apiPrefix]: {
 					target: proxyTarget,
-					// The backend only answers this computer, and needs to see the address that was really used
-					changeOrigin: false,
+					changeOrigin: true,
 				},
 			},
 		},

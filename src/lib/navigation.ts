@@ -1,11 +1,13 @@
 import type { ComponentType } from "react"
-import { BookOpenCheck, CalendarClock, CalendarDays, FileQuestion, Layers3, LayoutDashboard, Library, Mail, MessageCircleMore, NotebookPen, Plug, Repeat, School, Settings, SquareKanban } from "lucide-react"
+import { BookOpenCheck, CalendarClock, CalendarDays, FileQuestion, Layers3, LayoutDashboard, Library, Mail, MessageCircleMore, NotebookPen, Plug, Repeat, School, Settings, ShieldCheck, SquareKanban } from "lucide-react"
 
 export type NavItem = {
     title: string
     href: string
     icon: ComponentType<{ className?: string }>
     description: string
+    // Shown only to admins in the sidebar
+    adminOnly?: boolean
     // Reached from another page, so left out of the sidebar
     notInSidebar?: boolean
     // Shown in the sidebar only once Google Classroom is connected
@@ -46,7 +48,8 @@ export const navGroups: NavGroup[] = [
         label: "Account",
         items: [
             { title: "Integrations", href: "/integrations", icon: Plug, description: "Connect your mail and other services" },
-            { title: "Settings", href: "/settings", icon: Settings, description: "Profile, AI and workspaces" },
+            { title: "Settings", href: "/settings", icon: Settings, description: "Profile and preferences" },
+            { title: "Admin", href: "/admin", icon: ShieldCheck, description: "Beta spend, invites and users", adminOnly: true },
         ],
     },
 ]

@@ -2,12 +2,15 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { Routes, Route, Navigate} from "react-router-dom";
 import {ThemeProvider} from "@/components/ThemeProvider.tsx";
 import MainLayout from "@/components/MainLayout";
-import AccountGate from "@/components/AccountGate.tsx";
+import Login from "@/pages/Login.tsx";
+import Register from "@/pages/Register.tsx";
+import ProtectedRoute from "@/components/ProtectedRoute.tsx";
 import Dashboard from "@/pages/Dashboard.tsx";
 import GenerateQuestion from "@/pages/GenerateQuestion.tsx";
 import Documents from "@/pages/Documents.tsx";
 import MyQuizzes from "./pages/MyQuizzes";
 import Settings from "./pages/Settings";
+import Admin from "./pages/Admin";
 import ExamPlans from "./pages/ExamPlans";
 import DocumentView from "./pages/DocumentView";
 import Integrations from "./pages/Integrations";
@@ -40,7 +43,10 @@ export default function App() {
     return (
         <ThemeProvider>
             <Routes>
-                <Route element={<AccountGate/>}>
+                <Route path="/login" element={<Login/>}/>
+                <Route path="/register" element={<Register/>}/>
+
+                <Route element={<ProtectedRoute/>}>
                     <Route element={<MainLayout/>}>
                         <Route path="/" element={<Navigate to="/dashboard" replace/>}/>
                         <Route path="/dashboard" element={<Dashboard/>}/>
@@ -62,6 +68,7 @@ export default function App() {
                         <Route path="/integrations" element={<Integrations/>}/>
                         <Route path="/integrations/callback" element={<IntegrationCallback/>}/>
                         <Route path="/settings" element={<Settings/>}/>
+                        <Route path="/admin" element={<Admin/>}/>
                     </Route>
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace/>}/>

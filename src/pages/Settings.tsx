@@ -1,10 +1,10 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
-import AiSettings from "@/components/AiSettings"
 import PageHeader from "@/components/PageHeader"
 import WorkspacesSettings from "@/components/WorkspacesSettings"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -23,7 +23,6 @@ export default function Settings() {
     const [isLoading, setIsLoading] = useState(true)
     const [isSaving, setIsSaving] = useState(false)
     const [loadError, setLoadError] = useState<string | null>(null)
-    const [otherAccounts, setOtherAccounts] = useState(0)
 
     const loadUser = useCallback(async () => {
         try {
@@ -41,19 +40,7 @@ export default function Settings() {
 
     useEffect(() => {
         void loadUser()
-        // Without the count, only the switch button is missing
-        AuthService.accounts().then(({ accounts }) => setOtherAccounts(accounts.length - 1), () => null)
     }, [loadUser])
-
-    const switchAccount = async () => {
-        try {
-            await AuthService.unpickAccount()
-            // A full reload, so nothing from this account stays on screen
-            window.location.assign("/dashboard")
-        } catch (err) {
-            toast.error(getErrorMessage(err, "We couldn't switch accounts. Please try again."))
-        }
-    }
 
     const trimmedName = displayName.trim()
     const hasChanges = user !== null && trimmedName !== (user.display_name ?? "")
@@ -81,7 +68,7 @@ export default function Settings() {
         <main className="w-full space-y-6">
             <PageHeader
                 title="Settings"
-                description="Your profile, AI and workspaces."
+                description="Manage your profile."
             />
 
             {loadError ? (
@@ -111,6 +98,15 @@ export default function Settings() {
 
                     {!isLoading && user ? (
                         <form className="max-w-md space-y-4" onSubmit={handleSave}>
+                            <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-sm">
+                                <dt className="text-muted-foreground">Email</dt>
+                                <dd className="break-all">{user.email}</dd>
+                                <dt className="text-muted-foreground">Role</dt>
+                                <dd>
+                                    <Badge variant="secondary" className="capitalize">{user.role ?? "student"}</Badge>
+                                </dd>
+                            </dl>
+
                             <label htmlFor="settings-display-name" className="block space-y-2 text-sm font-medium">
                                 Display name
                                 <Input
@@ -128,20 +124,8 @@ export default function Settings() {
                             </Button>
                         </form>
                     ) : null}
-
-                    {otherAccounts > 0 && user ? (
-                        <div className="mt-6 max-w-md space-y-3 border-t pt-6 text-sm">
-                            <p className="text-pretty text-muted-foreground">
-                                {user.email ? <>This is <span className="break-all font-medium text-foreground">{user.email}</span>. </> : null}
-                                {otherAccounts === 1 ? "One more account is" : `${otherAccounts} more accounts are`} stored on this computer.
-                            </p>
-                            <Button type="button" variant="outline" onClick={() => void switchAccount()}>Use a different account</Button>
-                        </div>
-                    ) : null}
                 </CardContent>
             </Card>
-
-            <AiSettings />
 
             <WorkspacesSettings />
         </main>
