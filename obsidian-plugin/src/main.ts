@@ -38,7 +38,7 @@ function ask(app: App, title: string, lines: string[], yes: string): Promise<boo
     })
 }
 
-export default class StudyBuddySync extends Plugin {
+export default class InkySync extends Plugin {
     settings: Settings = EMPTY
     problems: Problem[] = []
     message = ""
@@ -65,11 +65,11 @@ export default class StudyBuddySync extends Plugin {
         this.addSettingTab(tab)
         // Any website can open this link, so it only fills in the form. The student still connects and confirms
         this.registerObsidianProtocolHandler("studybuddy-sync", ({ code }) => {
-            if (this.settings.key) return void new Notice(`StudyBuddy: this vault is already linked to "${this.settings.workspace}". Disconnect it first to link another workspace.`)
+            if (this.settings.key) return void new Notice(`Inky: this vault is already linked to "${this.settings.workspace}". Disconnect it first to link another workspace.`)
             tab.code = code ?? ""
             // Not in Obsidian's types
             const { setting } = this.app as App & { setting?: { open(): void; openTabById(id: string): void } }
-            if (!setting) return void new Notice("StudyBuddy: your code is filled in. Open Settings, then StudyBuddy Sync.", 0)
+            if (!setting) return void new Notice("Inky: your code is filled in. Open Settings, then Inky Sync.", 0)
             setting.open()
             setting.openTabById(this.manifest.id)
             tab.display() // it may have been open already, showing the old code
@@ -115,7 +115,7 @@ export default class StudyBuddySync extends Plugin {
 
     private show(message: string) {
         this.message = message
-        this.status.setText(`StudyBuddy: ${message}`)
+        this.status.setText(`Inky: ${message}`)
         this.onStatus?.()
     }
 
@@ -158,16 +158,16 @@ export default class StudyBuddySync extends Plugin {
             if (error instanceof NeedsApproval) {
                 this.approval = error
                 this.show("Needs your OK")
-                new Notice(`StudyBuddy: ${error.message} Nothing has been changed. Click "StudyBuddy: Needs your OK" in the status bar.`, 0)
+                new Notice(`Inky: ${error.message} Nothing has been changed. Click "Inky: Needs your OK" in the status bar.`, 0)
             } else if (error instanceof ApiError && error.status === 401) {
                 await this.forgetLink()
-                new Notice("StudyBuddy: this folder is no longer linked. Your notes are still here. Connect again in the plugin's settings.", 0)
+                new Notice("Inky: this folder is no longer linked. Your notes are still here. Connect again in the plugin's settings.", 0)
             } else if (error instanceof ApiError) {
-                this.show("StudyBuddy had a problem. Trying again soon")
+                this.show("Inky had a problem. Trying again soon")
             } else {
                 // Without a network requestUrl throws its own error, which says little
                 const own = error instanceof Error && !/net::|ERR_|request failed/i.test(error.message)
-                this.show(own ? error.message : "Can't reach StudyBuddy")
+                this.show(own ? error.message : "Can't reach Inky")
             }
         } finally {
             this.saveSeen()
@@ -190,7 +190,7 @@ export default class StudyBuddySync extends Plugin {
     /** Connect, show what will happen, and start only if the student agrees. */
     async link(text: string, folder: string, excluded: string[]): Promise<void> {
         const code = readCode(text)
-        if (!code) throw new Error("That code isn't complete. Copy it again from Integrations in StudyBuddy.")
+        if (!code) throw new Error("That code isn't complete. Copy it again from Integrations in Inky.")
         const root = folder.trim() ? normalizePath(folder.trim()) : ""
         if (root && !(this.app.vault.getAbstractFileByPath(root) instanceof TFolder)) throw new Error(`There's no folder "${root}" in this vault.`)
 
@@ -214,10 +214,10 @@ export default class StudyBuddySync extends Plugin {
             let locked = 0
             for (const path of input.notes.keys()) if (noteToPage(await this.vault!.read(path) ?? "").lost) locked++
             go = await ask(this.app, `Sync with "${link.workspace_name}"?`, [
-                `${count(notes, "note")} from ${root ? `"${root}"` : "this whole vault"} will be copied to StudyBuddy at ${new URL(code.server).host}.`,
-                `${count(pages, "page")} in StudyBuddy will be added here${both ? `, except that ${both} with the same name will be paired up. If their text differs, both are kept` : ""}.`,
-                ...(locked ? [`${count(locked, "note")} can only be edited in Obsidian, because StudyBuddy can't hold everything in them.`] : []),
-                "If you let the tutor use these notes in StudyBuddy, their text is also sent to the AI service it uses.",
+                `${count(notes, "note")} from ${root ? `"${root}"` : "this whole vault"} will be copied to Inky at ${new URL(code.server).host}.`,
+                `${count(pages, "page")} in Inky will be added here${both ? `, except that ${both} with the same name will be paired up. If their text differs, both are kept` : ""}.`,
+                ...(locked ? [`${count(locked, "note")} can only be edited in Obsidian, because Inky can't hold everything in them.`] : []),
+                "If you let the tutor use these notes in Inky, their text is also sent to the AI service it uses.",
                 "It's a good idea to make a copy of your vault first.",
             ], "Start syncing")
         } finally {
@@ -235,7 +235,7 @@ export default class StudyBuddySync extends Plugin {
             await createApi(this.settings.server, this.settings.key).disconnect()
         } catch (error) {
             if (!(error instanceof ApiError && error.status === 401)) {
-                new Notice("StudyBuddy couldn't be reached. Disconnect in StudyBuddy too, under Integrations.", 0)
+                new Notice("Inky couldn't be reached. Disconnect in Inky too, under Integrations.", 0)
             }
         }
         await this.forgetLink()
@@ -252,28 +252,28 @@ export default class StudyBuddySync extends Plugin {
         this.show("Not connected")
     }
 
-    /** Quizzes, flashcards and sources from StudyBuddy, which are kept in a note as a small block of data. */
+    /** Quizzes, flashcards and sources from Inky, which are kept in a note as a small block of data. */
     private card(source: string, el: HTMLElement, sourcePath: string) {
         let data: { quiz?: unknown; cards?: unknown; sources?: unknown } = {}
         try { data = JSON.parse(source) as typeof data } catch { /* shown as unknown below */ }
         const text = data.quiz ? "Quiz" : Array.isArray(data.cards) ? count(data.cards.length, "flashcard")
             : Array.isArray(data.sources) ? `Source: ${data.sources.map((s) => String((s as { label?: unknown } | null)?.label ?? "")).join("; ") || "saved chat answer"}`
-            : "Something from StudyBuddy"
+            : "Something from Inky"
         const box = el.createDiv({ cls: "callout" })
         box.createSpan({ text: `${text} ` })
         const path = this.vault?.inside(sourcePath)
         const id = [...this.seen].find(([, base]) => base.path === path)?.[0]
-        if (id && this.settings.app) box.createEl("a", { text: "Open in StudyBuddy", href: `${this.settings.app}/notebook/${encodeURIComponent(id)}` })
+        if (id && this.settings.app) box.createEl("a", { text: "Open in Inky", href: `${this.settings.app}/notebook/${encodeURIComponent(id)}` })
     }
 }
 
 class SyncSettings extends PluginSettingTab {
-    private plugin: StudyBuddySync
+    private plugin: InkySync
     code = ""
     private folder = ""
     private excluded = ""
 
-    constructor(app: App, plugin: StudyBuddySync) {
+    constructor(app: App, plugin: InkySync) {
         super(app, plugin)
         this.plugin = plugin
     }
@@ -308,17 +308,17 @@ class SyncSettings extends PluginSettingTab {
         show()
         plugin.onStatus = show
         link.addButton((b) => b.setButtonText("Sync now").setCta().onClick(() => void (plugin.message === "Needs your OK" ? plugin.approve() : plugin.sync())))
-        new Setting(containerEl).setName("Disconnect").setDesc("Your notes stay here, and your pages stay in StudyBuddy.")
+        new Setting(containerEl).setName("Disconnect").setDesc("Your notes stay here, and your pages stay in Inky.")
             .addButton((b) => b.setButtonText("Disconnect").setWarning().onClick(async () => {
-                if (await ask(this.app, "Disconnect from StudyBuddy?", ["Notes and pages stay where they are, but stop syncing."], "Disconnect")) await plugin.unlink()
+                if (await ask(this.app, "Disconnect from Inky?", ["Notes and pages stay where they are, but stop syncing."], "Disconnect")) await plugin.unlink()
                 this.display()
             }))
     }
 
     private disconnected() {
         const { containerEl, plugin } = this
-        containerEl.createEl("p", { text: "This copies the notes you choose to your StudyBuddy account, and keeps both sides the same while Obsidian is open." })
-        new Setting(containerEl).setName("Code").setDesc("In StudyBuddy, open Integrations and get a code under Obsidian. Open in Obsidian fills it in here, or you can paste it. It works once, for 10 minutes.")
+        containerEl.createEl("p", { text: "This copies the notes you choose to your Inky account, and keeps both sides the same while Obsidian is open." })
+        new Setting(containerEl).setName("Code").setDesc("In Inky, open Integrations and get a code under Obsidian. Open in Obsidian fills it in here, or you can paste it. It works once, for 10 minutes.")
             .addText((t) => t.setValue(this.code).onChange((v) => { this.code = v }))
         new Setting(containerEl).setName("Folder").setDesc("The folder to sync, such as School/Biology. Leave empty for the whole vault.")
             .addText((t) => t.setValue(this.folder).onChange((v) => { this.folder = v }))
@@ -333,7 +333,7 @@ class SyncSettings extends PluginSettingTab {
                 this.code = ""
                 this.display()
             } catch (e) {
-                error.setText(e instanceof ApiError || (e instanceof Error && !/net::|ERR_/.test(e.message)) ? e.message : "Couldn't reach StudyBuddy.")
+                error.setText(e instanceof ApiError || (e instanceof Error && !/net::|ERR_/.test(e.message)) ? e.message : "Couldn't reach Inky.")
                 b.setDisabled(false)
             }
         }))

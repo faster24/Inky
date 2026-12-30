@@ -47,7 +47,7 @@ export default function DocumentView() {
         <main className="mx-auto w-full max-w-3xl space-y-6">
             <PageHeader
                 title={filename ?? "Document"}
-                description="The text StudyBuddy read from this file. The cited passage is highlighted."
+                description="The text Inky read from this file. The cited passage is highlighted."
                 actions={
                     <Button asChild variant="outline" size="sm">
                         <Link to="/knowledge-base"><ArrowLeft className="size-4" /> Knowledge Base</Link>

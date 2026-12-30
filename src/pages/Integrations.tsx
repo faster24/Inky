@@ -23,7 +23,7 @@ export default function Integrations() {
 
     return (
         <main className="w-full space-y-6">
-            <PageHeader title="Integrations" description="Connect other services to StudyBuddy, and choose what it may do." />
+            <PageHeader title="Integrations" description="Connect other services to Inky, and choose what it may do." />
             {error ? (
                 <Alert variant="destructive">
                     <AlertTitle>Google services unavailable</AlertTitle>

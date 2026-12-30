@@ -272,7 +272,7 @@ export default function Dashboard() {
                         <Card>
                             <CardHeader>
                                 <CardTitle>Getting started</CardTitle>
-                                <CardDescription>Three steps to get the most out of StudyBuddy</CardDescription>
+                                <CardDescription>Three steps to get the most out of Inky</CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <ol className="space-y-1">

@@ -41,7 +41,7 @@ function notify(r: EventReminder) {
     }
 }
 
-// Shows event reminders while StudyBuddy is open, and once lists the ones missed in the last day
+// Shows event reminders while Inky is open, and once lists the ones missed in the last day
 export function useEventReminders() {
     const navigate = useNavigate()
     const go = useRef(navigate)

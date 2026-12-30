@@ -41,7 +41,7 @@ const saverDeps = (): SaverDeps => ({
     storage: localStorage,
     tab: tabId(),
     statusOf: (error) => (error as AxiosError | undefined)?.response?.status,
-    messageOf: (error) => getErrorMessage(error, "Couldn't reach StudyBuddy."),
+    messageOf: (error) => getErrorMessage(error, "Couldn't reach Inky."),
 })
 
 const failed = (err: unknown) => toast.error(getErrorMessage(err, "That didn't work. Please try again."))
@@ -224,7 +224,7 @@ function EditablePage({ opened, meta, pages, onAdd, onReload }: {
                 {!readable ? (
                     <Alert variant="destructive">
                         <AlertTitle>This page is read-only</AlertTitle>
-                        <AlertDescription>Part of it was made with a different version of StudyBuddy and can't be shown here. Editing is off so nothing is lost. Try reloading.</AlertDescription>
+                        <AlertDescription>Part of it was made with a different version of Inky and can't be shown here. Editing is off so nothing is lost. Try reloading.</AlertDescription>
                     </Alert>
                 ) : null}
                 {readable && page.read_only_reason ? (

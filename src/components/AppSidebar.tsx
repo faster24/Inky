@@ -5,7 +5,7 @@ import {
     SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
     SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail,
 } from "@/components/ui/sidebar"
-import { GraduationCap, LogOut } from "lucide-react"
+import { LogOut } from "lucide-react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react";
 import AuthService from "@/services/authService";
@@ -14,6 +14,7 @@ import { isNavItemActive, navGroups } from "@/lib/navigation";
 import { INTEGRATIONS_UPDATED_EVENT, PROFILE_UPDATED_EVENT } from "@/lib/events";
 import { cn } from "@/lib/utils";
 import { setWorkspaceId } from "@/lib/workspace";
+import { InkyFace } from "@/components/Inky";
 import WorkspaceSwitcher from "@/components/WorkspaceSwitcher";
 import type { User } from "@/types/type.ts";
 
@@ -71,16 +72,14 @@ export function AppSidebar() {
 
     return (
         <Sidebar collapsible="icon">
-            <SidebarHeader className="p-3">
+            <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
                 <Link
                     to="/dashboard"
-                    className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                    className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors group-data-[collapsible=icon]:px-0 hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                 >
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground" aria-hidden="true">
-                        <GraduationCap className="size-5" />
-                    </div>
+                    <InkyFace className="size-9 shrink-0 group-data-[collapsible=icon]:size-8" />
                     <div className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
-                        <span className="text-base font-bold tracking-tight">StudyBuddy</span>
+                        <span className="text-base font-bold tracking-tight">Inky</span>
                         <span className="text-xs text-sidebar-foreground/70">AI study companion</span>
                     </div>
                 </Link>

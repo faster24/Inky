@@ -97,7 +97,7 @@ export class FolderVault implements Vault {
         if (folder) await move(folder, this.full(to))
         if (file) await move(file, `${this.full(to)}.md`)
         if (broken) {
-            new Notice(`StudyBuddy renamed "${from}" to "${to}". Links to it in ${broken === 1 ? "1 note" : `${broken} notes`} weren't updated. `
+            new Notice(`Inky renamed "${from}" to "${to}". Links to it in ${broken === 1 ? "1 note" : `${broken} notes`} weren't updated. `
                 + "To have that done, turn on \"Automatically update internal links\" in Obsidian's settings, under Files and links.", 15_000)
         }
     }

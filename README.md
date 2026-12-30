@@ -1,4 +1,6 @@
-# StudyBuddy RAG
+<img src="public/Logo.svg" alt="Inky, an ink drop with a friendly face" width="96" />
+
+# Inky
 
 An AI study assistant. Upload your course documents, then chat with an AI tutor that answers from them, and generate flashcards and quizzes from the same material.
 
@@ -27,7 +29,7 @@ An interactive diagram of the pipeline is in [`docs/rag-flow.html`](docs/rag-flo
 ## Repository layout
 
 ```
-StuddyBuddyRAG/
+inky/
 ├── src/                  # React frontend
 │   ├── pages/            # Dashboard, Documents, ChatAgent, Flashcard, MyQuizzes, QuizTake, ...
 │   ├── components/       # Layouts, sidebar, theme, shadcn/ui components
@@ -38,7 +40,7 @@ StuddyBuddyRAG/
 └── nerd-RAG-backend/     # FastAPI backend (separate git repo, cloned into this folder)
 ```
 
-> The backend has its own repository: <https://github.com/faster24/nerd-RAG-backend>. This repo's `.gitignore` excludes it, so you clone it into this folder yourself (step 1).
+> The backend has its own repository: <https://github.com/faster24/inky-backend>. This repo's `.gitignore` excludes it, so you clone it into this folder yourself (step 1).
 
 ---
 
@@ -59,9 +61,9 @@ The first backend start downloads the embedding model (about 90 MB), so you need
 ### 1. Clone both repositories
 
 ```bash
-git clone https://github.com/faster24/StudyBuddyRAG.git StuddyBuddyRAG
-cd StuddyBuddyRAG
-git clone https://github.com/faster24/nerd-RAG-backend.git nerd-RAG-backend
+git clone https://github.com/faster24/inky.git inky
+cd inky
+git clone https://github.com/faster24/inky-backend.git nerd-RAG-backend
 ```
 
 The folder name must be exactly `nerd-RAG-backend`, because `start.sh` looks for it.
@@ -198,8 +200,8 @@ Without these steps, both cards on the Integrations page say they aren't set up.
 Good to know:
 
 - While the Google project is in testing, everyone has to reconnect every 7 days, and there can be at most 100 test users. Opening it to everyone needs Google's review.
-- A school can block StudyBuddy for its accounts. Then its administrator has to allow the app first.
-- StudyBuddy only reads Classroom. New homework is copied every 30 minutes while StudyBuddy is open, or when you press the refresh button.
+- A school can block Inky for its accounts. Then its administrator has to allow the app first.
+- Inky only reads Classroom. New homework is copied every 30 minutes while Inky is open, or when you press the refresh button.
 
 ## Scripts
 

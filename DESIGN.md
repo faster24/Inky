@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: StudyBuddy
+name: Inky
 description: A calm, friendly study app. White rounded cards on light grey, with blue as the only accent.
 colors:
   background: "#f8f9fa"
@@ -46,7 +46,7 @@ components:
   input: { backgroundColor: "{colors.surface}", textColor: "{colors.text}", rounded: "{rounded.md}", height: 40px }
 ---
 
-# StudyBuddy design
+# Inky design
 
 ## Overview
 
@@ -88,13 +88,23 @@ White cards on the light grey page with `shadow-soft`. No outline around cards; 
 - **IndexCard:** every flashcard, everywhere. The first `<span>` in `top` becomes its topic chip.
 - **PageHeader:** the title, and any actions, of every page.
 
+## Mascot
+
+Inky is an ink drop with a bow tie, drawn in `src/components/Inky.tsx`. `public/Logo.svg` is the same face.
+
+- **`InkyFace`** is the logo: the sidebar, sign-in, the browser tab, and beside Inky's own replies. Other personas keep the robot icon.
+- **`Inky`** is the full drawing, for moments with nothing to read yet: waving on an empty chat, reading while an answer is written, asleep when there are no files.
+- Its purple, yellow and coral are for the mascot only. In dark mode the body turns yellow, so it stands out.
+- It is decoration: text beside it always says the same thing. It doesn't move.
+- Notebook pages, flashcards, quizzes and documents stay free of it.
+
 ## Motion
 
 150ms for presses and hovers, 200 to 300ms for panels and turning a card. Everything stops for people who ask for reduced motion.
 
 ## Do's and Don'ts
 
-- Do use the colour names (`bg-card`, `text-muted-foreground`), never raw colours in components.
+- Do use the colour names (`bg-card`, `text-muted-foreground`), never raw colours in components. The mascot is the exception.
 - Do run `node --test tests/theme.test.ts` after changing a colour. It checks contrast in light and dark.
 - Do keep long reading areas plain: notebook pages, tutor answers and documents.
 - Don't use gradients, glass effects or emoji as icons.

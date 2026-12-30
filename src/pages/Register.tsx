@@ -62,7 +62,7 @@ export default function Register() {
                     <CardTitle>
                         <h1 className="text-2xl font-bold">Create your account</h1>
                     </CardTitle>
-                    <CardDescription>StudyBuddy is in invite-only beta. Use the code you were given.</CardDescription>
+                    <CardDescription>Inky is in invite-only beta. Use the code you were given.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form id="form-register" onSubmit={onSubmit} className="space-y-2">

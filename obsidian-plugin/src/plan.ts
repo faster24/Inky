@@ -46,7 +46,7 @@ export function safeName(title: string): string {
     // [ ] # ^ | would break links to the note in Obsidian
     // eslint-disable-next-line no-control-regex
     let name = title.replace(/[\\/:*?"<>|#^[\]\u0000-\u001f]/g, "-").replace(/^[.\s]+|[.\s]+$/g, "")
-    // Most systems allow 255 bytes; this leaves room for " (StudyBuddy copy) 2.md"
+    // Most systems allow 255 bytes; this leaves room for " (Inky copy) 2.md"
     while (new TextEncoder().encode(name).length > 200) name = [...name].slice(0, -1).join("").trimEnd()
     return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(name) ? `${name}-` : name || "Untitled"
 }
@@ -210,7 +210,7 @@ export function plan(input: Input): Plan {
             if (!notes.has(path) && !wanted(path)) continue
             inbound.push({ type: "createPage", path })
         } else if (live(p)) {
-            // Moved into each other, one on each side: Obsidian's place wins, so first undo StudyBuddy's
+            // Moved into each other, one on each side: Obsidian's place wins, so first undo Inky's
             const between: (Page & { page: PageInfo })[] = []
             let up = livePages.get(at.get(parent)?.id ?? "")
             while (up && up !== p && !between.includes(up)) {
@@ -228,7 +228,7 @@ export function plan(input: Input): Plan {
     }
     if (inbound.length) return done(inbound)
 
-    // 3. New and moved in StudyBuddy
+    // 3. New and moved in Inky
     const outbound: Action[] = []
     const taken = new Set([...entries.keys(), ...folders].map((path) => path.toLowerCase()))
     const claimed = new Set<string>()

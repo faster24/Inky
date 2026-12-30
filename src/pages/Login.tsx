@@ -46,7 +46,7 @@ export default function Login() {
                     <CardTitle>
                         <h1 className="text-2xl font-bold">Welcome back</h1>
                     </CardTitle>
-                    <CardDescription>Sign in to continue with StudyBuddy.</CardDescription>
+                    <CardDescription>Sign in to continue with Inky.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form id="form-login" onSubmit={onSubmit} className="space-y-2">

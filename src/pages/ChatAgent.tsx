@@ -3,6 +3,7 @@ import { type FormEvent, type KeyboardEvent, useCallback, useEffect, useRef, use
 import { Bot, Check, Copy, FileText, Send, Trash2, User, X } from "lucide-react"
 import { toast } from "sonner"
 
+import Inky, { InkyFace } from "@/components/Inky"
 import Markdown from "@/components/Markdown"
 import PageHeader from "@/components/PageHeader"
 import { Button } from "@/components/ui/button"
@@ -28,7 +29,7 @@ const initialMessageLimit = 50
 const sessionStorageKeyPrefix = "chat_session_id"
 const maxMessageLength = 8000
 const slowReplySeconds = 10
-const defaultPersonaName = "StudyBuddy"
+const defaultPersonaName = "Inky"
 
 const suggestedPrompts = [
     "Summarise the key points of my uploaded notes",
@@ -80,8 +81,9 @@ const formatTime = (value: string): string =>
 
 type ChatError = { message: string; kind: "load" | "send" }
 
-function Avatar({ role }: { role: ChatMessageResponse["role"] }) {
+function Avatar({ role, persona }: { role: ChatMessageResponse["role"]; persona?: string }) {
     const isUser = role === "user"
+    if (!isUser && persona === defaultPersonaName) return <InkyFace className="size-8 shrink-0 rounded-full" />
     return (
         <div
             className={cn(
@@ -129,7 +131,7 @@ function MessageBubble({ message, favoriteId }: { message: ChatMessageResponse; 
 
     return (
         <div className={cn("flex gap-3", isUser && "flex-row-reverse")}>
-            <Avatar role={message.role} />
+            <Avatar role={message.role} persona={message.persona ?? defaultPersonaName} />
             <div className={cn("flex min-w-0 max-w-[85%] flex-col gap-1", isUser && "items-end")}>
                 <p className="text-xs text-muted-foreground">
                     <span className="font-medium text-foreground">{isUser ? "You" : message.persona ?? defaultPersonaName}</span>
@@ -187,10 +189,11 @@ function MessageBubble({ message, favoriteId }: { message: ChatMessageResponse; 
 function ThinkingBubble({ name, elapsedSeconds }: { name: string; elapsedSeconds: number }) {
     return (
         <div className="flex gap-3" role="status" aria-live="polite">
-            <Avatar role="assistant" />
+            <Avatar role="assistant" persona={name} />
             <div className="flex flex-col gap-1">
                 <p className="text-xs font-medium">{name}</p>
                 <div className="flex items-center gap-3 rounded-lg rounded-tl-sm border bg-card px-4 py-3">
+                    {name === defaultPersonaName ? <Inky pose="reading" className="size-16 shrink-0" /> : null}
                     <span className="flex gap-1" aria-hidden="true">
                         {[0, 150, 300].map((delay) => (
                             <span
@@ -324,7 +327,8 @@ export default function ChatAgent() {
     // Keep the newest message (or the thinking bubble) in view
     useEffect(() => {
         const scrollArea = scrollAreaRef.current
-        if (scrollArea) {
+        // An empty chat starts at the top, with Inky
+        if (scrollArea && (messages.length || isSending)) {
             scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: "smooth" })
         }
     }, [messages, isSending])
@@ -403,7 +407,7 @@ export default function ChatAgent() {
             return
         }
         if (!(await confirm({
-            title: "Clear this conversation?", description: "StudyBuddy will also forget it. Answers you saved to Favorites are kept.", action: "Clear conversation", destructive: true,
+            title: "Clear this conversation?", description: "Inky will also forget it. Answers you saved to Favorites are kept.", action: "Clear conversation", destructive: true,
         }))) {
             return
         }
@@ -487,7 +491,8 @@ export default function ChatAgent() {
                     ) : null}
 
                     {!isBootstrapping && showEmptyState ? (
-                        <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center gap-5 text-center">
+                        <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center gap-5 text-center">
+                            <Inky pose="hello" className="size-24 shrink-0 sm:size-36" />
                             <div className="space-y-1">
                                 <p className="text-2xl font-bold">What would you like to study?</p>
                                 <p className="text-sm text-muted-foreground">

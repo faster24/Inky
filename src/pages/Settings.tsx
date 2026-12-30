@@ -86,7 +86,7 @@ export default function Settings() {
             <Card>
                 <CardHeader>
                     <CardTitle>Profile</CardTitle>
-                    <CardDescription>Your display name is shown across StudyBuddy.</CardDescription>
+                    <CardDescription>Your display name is shown across Inky.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     {isLoading ? (
