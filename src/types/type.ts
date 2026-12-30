@@ -10,6 +10,7 @@ export interface UserCreate {
     email: string;
     password: string;
     display_name?: string | null;
+    invite_code: string;
 }
 
 export interface UserLogin {
@@ -471,6 +472,12 @@ export interface QuizAttemptResponse {
     created_at: string;
 }
 
+// --- Usage ---
+
+export type UsageTask = "chat" | "flashcards" | "quizzes" | "notebook" | "mail" | "mail_check" | "upload";
+
+export type UsageToday = { unlimited: boolean } & Record<UsageTask, { used: number; limit: number }>;
+
 // --- Admin ---
 
 export interface AdminOverview {
@@ -480,29 +487,32 @@ export interface AdminOverview {
     paused: boolean;
 }
 
+export interface InviteCode {
+    code: string;
+    max_uses: number;
+    used: number;
+    expires_at: string | null;
+    disabled: boolean;
+    created_at: string;
+}
+
+export interface InviteCreateRequest {
+    code?: string;
+    max_uses: number;
+    expires_at?: string;
+}
+
 export interface AdminUserRow {
     uid: string;
     email: string;
     display_name: string | null;
     role: UserRole | null;
+    invite_code: string | null;
     blocked: boolean;
     messages: number;
     sets: number;
     uploads: number;
     spend: number;
-}
-
-// --- Your AI key ---
-
-export type AiProvider = "openai" | "anthropic" | "gemini" | "openrouter";
-
-export interface AiKey {
-    // False when the server has no INTEGRATIONS_KEY to encrypt keys with
-    available: boolean;
-    // All three are null when no key is saved
-    provider: AiProvider | null;
-    model: string | null;
-    last4: string | null;
 }
 
 // --- Exam plans ---

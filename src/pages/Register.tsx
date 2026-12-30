@@ -28,6 +28,7 @@ export default function Register() {
             email: "",
             password: "",
             confirm_password: "",
+            invite_code: "",
         },
     })
 
@@ -37,10 +38,16 @@ export default function Register() {
                 email: values.email,
                 password: values.password,
                 display_name: values.display_name,
+                invite_code: values.invite_code,
             })
             navigate("/dashboard", {replace: true})
         } catch (error) {
-            toast.error(getErrorMessage(error, "Registration failed. Please try again."))
+            const message = getErrorMessage(error, "Registration failed. Please try again.")
+            if (/invite code/i.test(message)) {
+                form.setError("invite_code", {message})
+            } else {
+                toast.error(message)
+            }
         }
     })
 
@@ -55,11 +62,32 @@ export default function Register() {
                     <CardTitle>
                         <h1 className="text-2xl font-bold">Create your account</h1>
                     </CardTitle>
-                    <CardDescription>Study from your own notes, with an AI tutor that has read them.</CardDescription>
+                    <CardDescription>StudyBuddy is in invite-only beta. Use the code you were given.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form id="form-register" onSubmit={onSubmit} className="space-y-2">
                         <FieldGroup className="gap-4">
+                            <Controller
+                                name="invite_code"
+                                control={form.control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor="form-register-invite_code" isRequired>
+                                            Invite code
+                                        </FieldLabel>
+                                        <Input
+                                            {...field}
+                                            id="form-register-invite_code"
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder="BETA-XXXXXX"
+                                            autoComplete="off"
+                                        />
+                                        {fieldState.invalid && (
+                                            <FieldError errors={[fieldState.error]} />
+                                        )}
+                                    </Field>
+                                )}
+                            />
                             <Controller
                                 name="display_name"
                                 control={form.control}

@@ -7,16 +7,18 @@ import type {
     QuizListResponse,
 } from "@/types/type.ts";
 import instance from "./instance";
-import { TIMEZONE } from "@/lib/events";
+import { TIMEZONE, USAGE_UPDATED_EVENT } from "@/lib/events";
 
 const QuizService = {
     generate: async (payload: QuizGenerateRequest): Promise<QuizDetail> => {
         const { data } = await instance.post<QuizDetail>("/quizzes/generate", { ...payload, tz: TIMEZONE }, { silent: true });
+        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         return data;
     },
 
     another: async (quizId: string): Promise<QuizDetail> => {
         const { data } = await instance.post<QuizDetail>("/quizzes/" + encodeURIComponent(quizId) + "/another", { tz: TIMEZONE }, { silent: true });
+        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         return data;
     },
 

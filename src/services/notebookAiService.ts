@@ -1,4 +1,4 @@
-import { TIMEZONE } from "@/lib/events";
+import { TIMEZONE, USAGE_UPDATED_EVENT } from "@/lib/events";
 import type { AiAction, AiThread, AiThreadSummary } from "@/types/type.ts";
 import instance from "./instance";
 
@@ -18,8 +18,12 @@ export type FollowUp = { message?: string; suggest?: boolean; selected?: string;
 const threadUrl = (id: string) => `/notebook/threads/${encodeURIComponent(id)}`;
 
 const ask = async (url: string, body: StartThread | FollowUp): Promise<AiThread> => {
-    const { data } = await instance.post<AiThread>(url, { ...body, tz: TIMEZONE }, { silent: true });
-    return data;
+    try {
+        const { data } = await instance.post<AiThread>(url, { ...body, tz: TIMEZONE }, { silent: true });
+        return data;
+    } finally {
+        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
+    }
 };
 
 const NotebookAiService = {
