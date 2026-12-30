@@ -361,6 +361,8 @@ export interface ChatMessageResponse {
     role: "user" | "assistant" | "system";
     content: string;
     sources?: ChatSource[] | null;
+    // Who wrote a reply, by the name it had then. Missing on older replies
+    persona?: string | null;
     created_at: string;
 }
 
@@ -368,6 +370,25 @@ export interface ChatMessageListResponse {
     messages: ChatMessageResponse[];
     next_cursor?: string | null;
     total: number;
+}
+
+export interface PersonaFields {
+    name: string;
+    tone: "friendly" | "neutral" | "strict" | "playful" | "formal";
+    length: "short" | "balanced" | "detailed";
+    style: "direct" | "questions" | "exams" | "analogies" | "examples";
+    notes: string;
+}
+
+export interface Persona extends PersonaFields {
+    id: string;
+}
+
+export interface PersonaList {
+    built_in: { id: string; name: string; description: string }[];
+    custom: Persona[];
+    // The one this workspace's chat uses
+    selected: string;
 }
 
 // --- Quizzes ---

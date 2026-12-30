@@ -13,9 +13,11 @@ import { confirm } from "@/lib/dialogs"
 import { getErrorMessage } from "@/lib/errors"
 import { cn } from "@/lib/utils"
 import ChatService from "@/services/chatService"
-import type { ChatMessageCreateRequest, ChatMessageResponse } from "@/types/type.ts"
+import PersonaService from "@/services/personaService"
+import type { ChatMessageCreateRequest, ChatMessageResponse, PersonaList } from "@/types/type.ts"
 import UsageLeft from "@/components/UsageLeft"
 import SourceLink from "@/components/SourceLink"
+import PersonaPicker from "@/components/chat/PersonaPicker"
 import SaveFavoriteButton from "@/components/notebook/SaveFavoriteButton"
 import { useSavedFavorites } from "@/hooks/use-saved-favorites"
 import { describeSource } from "@/lib/sources"
@@ -26,6 +28,7 @@ const initialMessageLimit = 50
 const sessionStorageKeyPrefix = "chat_session_id"
 const maxMessageLength = 8000
 const slowReplySeconds = 10
+const defaultPersonaName = "StudyBuddy"
 
 const suggestedPrompts = [
     "Summarise the key points of my uploaded notes",
@@ -129,7 +132,7 @@ function MessageBubble({ message, favoriteId }: { message: ChatMessageResponse; 
             <Avatar role={message.role} />
             <div className={cn("flex min-w-0 max-w-[85%] flex-col gap-1", isUser && "items-end")}>
                 <p className="text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">{isUser ? "You" : "StudyBuddy"}</span>
+                    <span className="font-medium text-foreground">{isUser ? "You" : message.persona ?? defaultPersonaName}</span>
                     {" · "}
                     {formatTime(message.created_at)}
                 </p>
@@ -181,12 +184,12 @@ function MessageBubble({ message, favoriteId }: { message: ChatMessageResponse; 
     )
 }
 
-function ThinkingBubble({ elapsedSeconds }: { elapsedSeconds: number }) {
+function ThinkingBubble({ name, elapsedSeconds }: { name: string; elapsedSeconds: number }) {
     return (
         <div className="flex gap-3" role="status" aria-live="polite">
             <Avatar role="assistant" />
             <div className="flex flex-col gap-1">
-                <p className="text-xs font-medium">StudyBuddy</p>
+                <p className="text-xs font-medium">{name}</p>
                 <div className="flex items-center gap-3 rounded-lg rounded-tl-sm border bg-card px-4 py-3">
                     <span className="flex gap-1" aria-hidden="true">
                         {[0, 150, 300].map((delay) => (
@@ -198,7 +201,7 @@ function ThinkingBubble({ elapsedSeconds }: { elapsedSeconds: number }) {
                         ))}
                     </span>
                     <span className="text-sm text-muted-foreground">
-                        StudyBuddy is thinking{elapsedSeconds > 0 ? ` · ${elapsedSeconds}s` : "…"}
+                        {name} is thinking{elapsedSeconds > 0 ? ` · ${elapsedSeconds}s` : "…"}
                     </span>
                 </div>
                 {elapsedSeconds >= slowReplySeconds ? (
@@ -220,6 +223,8 @@ export default function ChatAgent() {
     const [isBootstrapping, setIsBootstrapping] = useState(true)
     const [chatError, setChatError] = useState<ChatError | null>(null)
     const [elapsedSeconds, setElapsedSeconds] = useState(0)
+    const [personas, setPersonas] = useState<PersonaList | null>(null)
+    const personaName = [...(personas?.built_in ?? []), ...(personas?.custom ?? [])].find((p) => p.id === personas?.selected)?.name ?? defaultPersonaName
     const saved = useSavedFavorites()
     const sendInFlightRef = useRef(false)
     const scrollAreaRef = useRef<HTMLDivElement>(null)
@@ -294,6 +299,15 @@ export default function ChatAgent() {
     useEffect(() => {
         void bootstrapConversation()
     }, [bootstrapConversation])
+
+    // Without the list the picker stays hidden, and chat works as before
+    useEffect(() => {
+        let active = true
+        PersonaService.list().then((list) => active && setPersonas(list)).catch(() => undefined)
+        return () => {
+            active = false
+        }
+    }, [])
 
     // Count seconds while waiting so long replies don't look stuck
     useEffect(() => {
@@ -447,16 +461,19 @@ export default function ChatAgent() {
                 title="Chat"
                 description="Ask about your notes or any topic. Answers use your Knowledge Base and the exam question bank."
                 actions={
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => void handleClearChat()}
-                        disabled={messages.length === 0 || isSending || isClearing || isBootstrapping}
-                    >
-                        {isClearing ? <Spinner className="h-4 w-4" /> : <Trash2 className="h-4 w-4" />}
-                        Clear chat
-                    </Button>
+                    <>
+                        {personas ? <PersonaPicker personas={personas} name={personaName} disabled={isSending} onChange={setPersonas} /> : null}
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => void handleClearChat()}
+                            disabled={messages.length === 0 || isSending || isClearing || isBootstrapping}
+                        >
+                            {isClearing ? <Spinner className="h-4 w-4" /> : <Trash2 className="h-4 w-4" />}
+                            Clear chat
+                        </Button>
+                    </>
                 }
             />
 
@@ -497,7 +514,7 @@ export default function ChatAgent() {
                         <MessageBubble key={message.id} message={message} favoriteId={saved?.get(`chat:${message.id}`)} />
                     ))}
 
-                    {isSending ? <ThinkingBubble elapsedSeconds={elapsedSeconds} /> : null}
+                    {isSending ? <ThinkingBubble name={personaName} elapsedSeconds={elapsedSeconds} /> : null}
                 </div>
 
                 <CardContent className="border-t p-3 md:p-4">
@@ -534,7 +551,7 @@ export default function ChatAgent() {
                     <form className="flex items-end gap-2" onSubmit={handleSend}>
                         <Textarea
                             ref={composerRef}
-                            placeholder="Ask StudyBuddy anything about your topic…"
+                            placeholder="Ask anything about your topic…"
                             className="max-h-48 min-h-[44px] resize-none [field-sizing:content]"
                             rows={1}
                             value={inputValue}
