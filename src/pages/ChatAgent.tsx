@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils"
 import ChatService from "@/services/chatService"
 import PersonaService from "@/services/personaService"
 import type { ChatMessageCreateRequest, ChatMessageResponse, PersonaList } from "@/types/type.ts"
-import UsageLeft from "@/components/UsageLeft"
 import SourceLink from "@/components/SourceLink"
 import PersonaPicker from "@/components/chat/PersonaPicker"
 import SaveFavoriteButton from "@/components/notebook/SaveFavoriteButton"
@@ -569,7 +568,6 @@ export default function ChatAgent() {
                         Enter to send · Shift+Enter for a new line
                         {inputValue.length > maxMessageLength * 0.9 ? ` · ${inputValue.length}/${maxMessageLength}` : ""}
                     </p>
-                    <UsageLeft task="chat" className="mt-1" />
                 </CardContent>
             </Card>
         </main>

@@ -1,5 +1,4 @@
 import instance from "./instance";
-import { USAGE_UPDATED_EVENT } from "@/lib/events";
 import type {
     DocumentResponse,
     DocumentListResponse,
@@ -20,7 +19,6 @@ const DocumentService = {
             headers: {"Content-Type": "multipart/form-data"},
             silent: true,
         });
-        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         return data;
     },
 
@@ -33,7 +31,6 @@ const DocumentService = {
         const {data} = await instance.post<BatchUploadResponse>("/documents/upload/batch", formData, {
             headers: {"Content-Type": "multipart/form-data"},
         });
-        window.dispatchEvent(new Event(USAGE_UPDATED_EVENT));
         return data;
     },
 

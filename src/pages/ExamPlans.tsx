@@ -4,7 +4,6 @@ import { Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
 import PageHeader from "@/components/PageHeader"
-import UsageLeft from "@/components/UsageLeft"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -111,7 +110,6 @@ function PlanCard({ plan, onChange }: { plan: ExamPlan; onChange: () => Promise<
                             <Link to="/review">Review {plan.due_today} due</Link>
                         </Button>
                     ) : null}
-                    {!plan.done_today && !plan.finished && !plan.exam_passed ? <UsageLeft task="flashcards" /> : null}
                 </div>
             </CardContent>
         </Card>

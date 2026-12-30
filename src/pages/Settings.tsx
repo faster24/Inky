@@ -1,6 +1,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
+import AiKeySettings from "@/components/AiKeySettings"
 import PageHeader from "@/components/PageHeader"
 import WorkspacesSettings from "@/components/WorkspacesSettings"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -68,7 +69,7 @@ export default function Settings() {
         <main className="w-full space-y-6">
             <PageHeader
                 title="Settings"
-                description="Manage your profile."
+                description="Your profile, AI key and workspaces."
             />
 
             {loadError ? (
@@ -126,6 +127,8 @@ export default function Settings() {
                     ) : null}
                 </CardContent>
             </Card>
+
+            <AiKeySettings />
 
             <WorkspacesSettings />
         </main>
