@@ -10,7 +10,6 @@ export interface UserCreate {
     email: string;
     password: string;
     display_name?: string | null;
-    invite_code: string;
 }
 
 export interface UserLogin {
@@ -481,27 +480,11 @@ export interface AdminOverview {
     paused: boolean;
 }
 
-export interface InviteCode {
-    code: string;
-    max_uses: number;
-    used: number;
-    expires_at: string | null;
-    disabled: boolean;
-    created_at: string;
-}
-
-export interface InviteCreateRequest {
-    code?: string;
-    max_uses: number;
-    expires_at?: string;
-}
-
 export interface AdminUserRow {
     uid: string;
     email: string;
     display_name: string | null;
     role: UserRole | null;
-    invite_code: string | null;
     blocked: boolean;
     messages: number;
     sets: number;

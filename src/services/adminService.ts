@@ -1,4 +1,4 @@
-import type { AdminOverview, AdminUserRow, InviteCode, InviteCreateRequest } from "@/types/type.ts";
+import type { AdminOverview, AdminUserRow } from "@/types/type.ts";
 import instance from "./instance";
 
 const AdminService = {
@@ -9,20 +9,6 @@ const AdminService = {
 
     setPaused: async (paused: boolean): Promise<void> => {
         await instance.post("/admin/pause", { paused }, { silent: true });
-    },
-
-    invites: async (): Promise<InviteCode[]> => {
-        const { data } = await instance.get<{ invites: InviteCode[] }>("/admin/invites", { silent: true });
-        return data.invites;
-    },
-
-    createInvite: async (payload: InviteCreateRequest): Promise<InviteCode> => {
-        const { data } = await instance.post<InviteCode>("/admin/invites", payload, { silent: true });
-        return data;
-    },
-
-    disableInvite: async (code: string): Promise<void> => {
-        await instance.post(`/admin/invites/${encodeURIComponent(code)}/disable`, null, { silent: true });
     },
 
     users: async (): Promise<AdminUserRow[]> => {
