@@ -30,7 +30,7 @@ Business context (decided): students first, teacher/centre plans later; no paywa
 - Waitlist or invite emails; any email sending.
 - Moving embedding into a background job.
 - Per-user limit overrides, charts, exports in the admin page.
-- Touching the backend gamification code (`apps/progress`); decided during spaced repetition.
+- Touching the backend's streak and goals code (`apps/progress`); decided during spaced repetition.
 
 ## Anti-goals (would make it a failure even if it works)
 

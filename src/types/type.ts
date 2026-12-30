@@ -741,7 +741,6 @@ export interface MailAnswer {
     notes: string[];
 }
 
-// GET /progress also returns the old game's ranks and badges, which no screen uses
 export type StudyGoal = {
     key: string;
     title: string;
@@ -751,6 +750,6 @@ export type StudyGoal = {
 };
 
 export type StudyProgress = {
-    streak: { current: number; longest: number; today_done: boolean };
-    missions: StudyGoal[];
+    streak: { current: number; today_done: boolean };
+    goals: StudyGoal[];
 };

@@ -60,7 +60,7 @@ Collection `notebook_threads`, one record per conversation with its messages ins
 | `write` (new writing, with optional favorites) | reply | yes |
 | follow-up | reply, or a suggestion if asked for one | replies only |
 
-**What goes where.** The system prompt holds only our fixed text: plain and neutral, no Elder Wei, and one line per action. Everything else goes in the existing nonce-tagged blocks:
+**What goes where.** The system prompt holds only our fixed text: plain and neutral, no chat persona, and one line per action. Everything else goes in the existing nonce-tagged blocks:
 
 - `preferences(...)`: workspace instructions
 - one `context` block each for: the selected text, nearby text, and numbered sources. The system prompt identifies them by order, because a heading inside a block could be faked.
@@ -173,7 +173,7 @@ Use the part 2 approach: a throwaway database, one process for API and build, on
 
 ## V2. A few real replies (ask the user first)
 
-A fake AI can't show whether the prompts work. This uses the user's own Claude plan, about 12 requests: each action once, one follow-up, one suggestion on a Burmese paragraph, and the repaired safety check. Look for: no Elder Wei, only the new text in suggestions, formulas intact, and labels used properly.
+A fake AI can't show whether the prompts work. This uses the user's own Claude plan, about 12 requests: each action once, one follow-up, one suggestion on a Burmese paragraph, and the repaired safety check. Look for: no chat persona, only the new text in suggestions, formulas intact, and labels used properly.
 
 ## Going live
 
