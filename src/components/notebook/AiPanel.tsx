@@ -6,7 +6,6 @@ import { ArrowLeft, Check, FilePlus2, ListChecks, MessageCircle, Plus, RefreshCw
 import { toast } from "sonner"
 
 import SourceLink from "@/components/SourceLink"
-import UsageLeft from "@/components/UsageLeft"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -277,12 +276,9 @@ export default function AiPanel({ editor, pageId, canAddSubpage, request, pendin
 
     return (
         <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-                {listing ? <span /> : (
-                    <Button variant="ghost" size="sm" className="-ml-2" onClick={() => { setThread(null); setError(null); setView("threads") }}><ArrowLeft className="size-4" /> Conversations</Button>
-                )}
-                <UsageLeft task="notebook" />
-            </div>
+            {listing ? null : (
+                <Button variant="ghost" size="sm" className="-ml-2" onClick={() => { setThread(null); setError(null); setView("threads") }}><ArrowLeft className="size-4" /> Conversations</Button>
+            )}
             {listing ? <ThreadList key={thread?.id} editor={editor} pageId={pageId} onOpen={open} /> : (
                 <>
                     {thread || view === "thread" ? null : (
