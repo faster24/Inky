@@ -25,6 +25,7 @@ type Props = { personas: PersonaList; name: string; disabled: boolean; onChange:
 /** Who answers in this workspace's chat, and the student's own personas. */
 export default function PersonaPicker({ personas, name, disabled, onChange }: Props) {
     const [editing, setEditing] = useState<Persona | "new" | null>(null)
+    // Not used to disable the button: the keyboard returns to it while a new persona is still being picked
     const [busy, setBusy] = useState(false)
     const triggerRef = useRef<HTMLButtonElement>(null)
     const { built_in, custom, selected } = personas
@@ -61,14 +62,14 @@ export default function PersonaPicker({ personas, name, disabled, onChange }: Pr
         <>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button ref={triggerRef} type="button" variant="outline" size="sm" disabled={disabled || busy} aria-label={`Persona: ${name}. Change persona`}>
+                    <Button ref={triggerRef} type="button" variant="outline" size="sm" disabled={disabled} aria-label={`Persona: ${name}. Change persona`}>
                         <Bot className="h-4 w-4" />
                         <span className="max-w-40 truncate">{name}</span>
                         <ChevronDown className="h-4 w-4 opacity-60" />
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-72">
-                    <DropdownMenuRadioGroup value={selected} onValueChange={(id) => { if (id !== selected) void choose(id) }}>
+                    <DropdownMenuRadioGroup value={selected} onValueChange={(id) => { if (id !== selected && !busy) void choose(id) }}>
                         <DropdownMenuLabel>Personas</DropdownMenuLabel>
                         {built_in.map((p) => (
                             <DropdownMenuRadioItem key={p.id} value={p.id}>
